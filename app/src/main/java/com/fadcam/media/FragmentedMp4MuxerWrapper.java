@@ -655,6 +655,17 @@ public class FragmentedMp4MuxerWrapper {
                 
                 // Send to RemoteStreamManager for HLS streaming
                 RemoteStreamManager.getInstance().onInitializationSegment(data);
+                android.content.Context appContext = com.fadcam.FadCamApplication.getAppContext();
+                if (appContext != null) {
+                    android.content.SharedPreferences livePrefs = appContext.getSharedPreferences("quick_live_stream", android.content.Context.MODE_PRIVATE);
+                    if (livePrefs.getBoolean("enabled", false)) {
+                        String destination = livePrefs.getString("destination", "");
+                        if (com.fadcam.streaming.RtmpPublisher.isValidDestination(destination)) {
+                            com.fadcam.streaming.RtmpPublisher.getInstance().begin(appContext, destination);
+                            com.fadcam.streaming.RtmpPublisher.getInstance().offer(data);
+                        }
+                    }
+                }
                 initSegmentSent = true;
                 
                 // Write to file only if STREAM_AND_SAVE mode
@@ -673,6 +684,7 @@ public class FragmentedMp4MuxerWrapper {
                 // Send to RemoteStreamManager for HLS streaming
                 if (initSegmentSent) {
                     RemoteStreamManager.getInstance().onFragmentComplete(segment.segmentNr, data);
+                    com.fadcam.streaming.RtmpPublisher.getInstance().offer(data);
                 } else {
                     Log.w(TAG, "⚠️ Fragment #" + segment.segmentNr + 
                         " received before init segment - skipping stream upload");

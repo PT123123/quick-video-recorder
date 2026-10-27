@@ -31,8 +31,9 @@ android {
         applicationId = "com.fadcam"
         minSdk = 28
         targetSdk = 36
-        versionCode = 31
-        versionName = "3.0.1"
+        // The local LAN release recipe can advance this without editing the source version.
+        versionCode = providers.gradleProperty("lanReleaseVersionCode").orElse("31").get().toInt()
+        versionName = "3.0.2"
         vectorDrawables.useSupportLibrary = true
         
         // Fix 16KB native library alignment for Android 15
@@ -66,8 +67,8 @@ android {
         debug {
             applicationIdSuffix = ".beta"
             isDebuggable = true
-            versionNameSuffix = "-beta"
-            resValue("string", "app_name", "FadCam Beta")
+            versionNameSuffix = "-quick1"
+            resValue("string", "app_name", "Quick Video Recorder")
         }
         
         release {
@@ -269,6 +270,7 @@ dependencies {
     implementation(libs.media3.muxer)
     implementation(libs.media3.common)
     implementation(libs.media3.container)
+    implementation("androidx.media3:media3-transformer:1.8.0")
     
     // NanoHTTPD for HTTP streaming server
     implementation(libs.nanohttpd.core)

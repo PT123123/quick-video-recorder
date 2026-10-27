@@ -13,14 +13,23 @@ import androidx.fragment.app.Fragment;
 import com.fadcam.R;
 
 /**
- * Placeholder fragment for the new "Faditor Mini" tab.
- * Displays a simple coming-soon UI and will be replaced with the editor later.
+ * Editor entry point. Precise and lossless video clipping are provided by TrimActivity.
  */
 public class FaditorMiniFragment extends BaseFragment {
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_faditor_mini, container, false);
+        android.widget.LinearLayout actions = view.findViewById(R.id.quick_editor_actions);
+        if (actions != null) {
+            android.widget.Button trim = new android.widget.Button(requireContext());
+            trim.setText("Trim video / 裁剪录像");
+            trim.setOnClickListener(v -> startActivity(new android.content.Intent(requireContext(),
+                    com.fadcam.quick.TrimActivity.class)));
+            actions.addView(trim);
+        }
+        android.widget.TextView subtitle = view.findViewById(R.id.faditor_subtitle);
+        if (subtitle != null) subtitle.setText("Lossless trimming / 无损视频裁剪");
         return view;
     }
 
@@ -28,6 +37,6 @@ public class FaditorMiniFragment extends BaseFragment {
     public void onResume() {
         super.onResume();
         // Keep same UX as RemoteFragment: show a brief toast
-        Toast.makeText(requireContext(), R.string.faditor_mini_toast, Toast.LENGTH_SHORT).show();
+        // The trimming action is available immediately from this tab.
     }
 }

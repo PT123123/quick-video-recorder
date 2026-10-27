@@ -125,7 +125,7 @@
         <item>长按预览区即可关闭.</item>
         <item>开启位置信息功能即可使用位置信息水印. 它会将准确的经纬度信息嵌入其中.</item>
         <item>是的, 所有的偏好设置都会没有痕迹地保存下来</item>
-        <item>这个功能以后会有的.</item>
+        <item>在“设置 → 快速录像工具”中设置预约。要自动后台录像，请先在 App 可见时开启自动录像待机，并保留系统通知。</item>
         <item>去看看我们的官方GitHub仓库获取更新.</item>
         <item> </item>
     </string-array>
@@ -320,15 +320,11 @@
     <string name="permissions_required">需要权限</string>
     <string name="permissions_description">FadCam需要访问您的相机、麦克风和存储空间来录制和保存视频。</string>
     <string name="grant_permissions">授予权限</string>
-    <string name="permissions_note">您必须授予所有权限才能继续。</string>
+    <string name="permissions_note">跳过的权限会在用到的功能里再次询问。</string>
     <string name="permissions_granted">所有权限已授予！</string>
+    <string name="onboarding_done">开始使用</string>
     <string name="open_settings">打开设置</string>
     <string name="disable_battery_optimization">禁用电池优化</string>
-    <string name="onboarding_human_title">验证您是否为人类</string>
-    <string name="onboarding_human_desc">嗯... 好吧。这些规则是不可协商的。如果您不能同意，请立即卸载FadCam。</string>
-    <string name="onboarding_human_checkbox1">我不会使用FadCam违反任何法律、侵犯他人隐私或做令人不适的事情。如果我犯错，开发者概不负责。（那是我的责任。）</string>
-    <string name="onboarding_human_checkbox2">我在使用前就已经爱上了FadCam。（非可选）</string>
-    <string name="onboarding_human_button">让我进入！</string>
     <!-- Records Options and Empty State Strings -->
     <string name="sort_by">排序方式</string>
     <string name="sort_latest_first">最新优先</string>
@@ -764,7 +760,6 @@
     <string name="kofi_button_text">请我喝杯咖啡 (Ko-fi)</string>
     <string name="kofi_footer_text">匠心打造于 FadSecLab</string>
     <string name="choose_language">选择语言</string>
-    <string name="onboarding_human_checkbox3">我同意隐私政策</string>
     <string name="applock_set_pin_enable">设置PIN码并启用</string>
     <string name="applock_helper_create">使用4位数字PIN码、密码或指纹为“录制”标签页创建保护。当应用进入后台时，该标签页将自动锁定。</string>
     <string name="applock_helper_manage_disabled">标签页锁定PIN码已设置。开启切换开关，即可在返回应用时要求输入PIN码。</string>
@@ -929,7 +924,6 @@
     <string name="theme_shadowalloy">暗影合金</string>
     <string name="theme_pookiepink">软糯粉甜</string>
     <string name="theme_snowveil">雪色薄纱</string>
-    <string name="coming_soon_toast">即将到来！因沙安拉。</string>
     <string name="faditor_mini_title">Faditor Mini</string>
     <string name="full_changelog_info">完整的更新日志请前往首页：打开汉堡菜单，然后选择「更新内容」。</string>
 </resources>

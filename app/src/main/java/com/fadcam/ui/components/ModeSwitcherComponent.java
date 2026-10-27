@@ -7,7 +7,6 @@ import android.graphics.drawable.GradientDrawable;
 import android.util.Log;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
@@ -43,7 +42,6 @@ public class ModeSwitcherComponent {
      */
     public interface ModeSwitcherListener {
         void onModeSelected(String mode);
-        void onComingSoonRequested(String modeName);
     }
     
     /**
@@ -85,9 +83,8 @@ public class ModeSwitcherComponent {
                 }
             }
 
-            // Resolve persisted mode (fallback if invalid / coming soon)
+            // Resolve persisted mode
             String persisted = sharedPreferencesManager.getCurrentRecordingMode();
-            if (Constants.MODE_FADMIC.equals(persisted)) persisted = Constants.MODE_FADCAM;
             currentMode = persisted;
 
             // Force clear all backgrounds first to prevent any hardcoded/cached backgrounds
@@ -274,12 +271,6 @@ public class ModeSwitcherComponent {
 
         if (mode.equals(currentMode)) return; // no-op
 
-        if (Constants.MODE_FADMIC.equals(mode)) { // blocked mode
-            showComingSoonToast("FadMic (Mic Recording)");
-            if (listener != null) listener.onComingSoonRequested("FadMic");
-            return;
-        }
-
         currentMode = mode;
         setExclusiveSelected(currentMode);
         sharedPreferencesManager.setCurrentRecordingMode(currentMode);
@@ -312,10 +303,9 @@ public class ModeSwitcherComponent {
                 break;
                 
             case Constants.MODE_FADMIC:
-                // Show coming soon for FadMic (Mic Recording)
-                showComingSoonToast("FadMic (Mic Recording)");
+                // FadMic (Microphone Recording) mode selected
                 if (listener != null) {
-                    listener.onComingSoonRequested("FadMic");
+                    listener.onModeSelected(mode);
                 }
                 break;
         }
@@ -372,16 +362,6 @@ public class ModeSwitcherComponent {
             case Constants.MODE_FADMIC: return segmentFadMic;
             default: return null;
         }
-    }
-    
-    /**
-     * Show coming soon toast message
-     * @param modeName The name of the mode
-     */
-    private void showComingSoonToast(String modeName) {
-        String message = modeName + " coming soon! 🚀";
-        Toast.makeText(context, message, Toast.LENGTH_SHORT).show();
-        Log.d(TAG, "Showed coming soon toast for: " + modeName);
     }
     
     /**

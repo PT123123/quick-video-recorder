@@ -1,0 +1,171 @@
+<resources>
+    <!-- Shared -->
+    <string name="quick_tools_title">Quick recording tools</string>
+    <string name="quick_photo_title">Photo</string>
+    <string name="quick_trim_title">Trim video</string>
+    <string name="quick_stream_title">Live stream</string>
+    <string name="quick_schedule_start_title">Scheduled recording</string>
+    <string name="quick_hardware_title">Recording control</string>
+    <string name="quick_back">Back</string>
+    <string name="quick_close">Close</string>
+    <string name="quick_action_open">Open</string>
+    <string name="quick_action_configure">Configure</string>
+    <string name="quick_action_save">Save</string>
+    <string name="quick_unavailable">Unavailable</string>
+
+    <!-- Tools page: entries -->
+    <string name="quick_tools_camera_locked">Stop video recording before opening the camera tools</string>
+    <string name="quick_tools_photo_desc">Standalone JPEG capture</string>
+    <string name="quick_tools_trim_desc">Cut a new MP4, keep the original</string>
+    <string name="quick_tools_stream_desc">Push the next recording over RTMP</string>
+
+    <!-- Tools page: scheduled recording -->
+    <string name="quick_schedule_title">Scheduled recording</string>
+    <string name="quick_schedule_desc">One upcoming recording, with optional daily repeat. The duration counts from the moment recording starts.</string>
+    <string name="quick_label_date">Date</string>
+    <string name="quick_label_camera">Camera</string>
+    <string name="quick_camera_back">Back</string>
+    <string name="quick_camera_front">Front</string>
+    <string name="quick_hint_duration">Duration (seconds)</string>
+    <string name="quick_schedule_daily">Repeat every day</string>
+    <string name="quick_action_alarms">Allow precise alarms</string>
+    <string name="quick_action_save_schedule">Save schedule</string>
+    <string name="quick_action_arm">Start standby</string>
+    <string name="quick_action_cancel_schedule">Cancel schedule</string>
+    <string name="quick_schedule_standby_desc">Standby keeps a visible camera service running while the app is open — leave its notification up and use the Stop action to exit. Without standby, tap the notification when it is due. Re-arm after a reboot or force-stop.</string>
+    <string name="quick_schedule_off">No schedule</string>
+    <string name="quick_schedule_granted">Permissions granted — save the schedule again</string>
+    <string name="quick_alarms_allowed">Precise alarms allowed</string>
+    <string name="quick_duration_range">Duration must be 1–86400 seconds</string>
+    <string name="quick_future_time">Choose a future time</string>
+    <string name="quick_grant_then_save">Grant permissions, then save again</string>
+    <string name="quick_standby_state">Standby</string>
+    <string name="quick_standby_on">On</string>
+    <string name="quick_standby_off">Off</string>
+
+    <!-- Tools page: volume keys -->
+    <string name="quick_volume_title">Volume key recording controls</string>
+    <string name="quick_volume_description">Optional volume button shortcuts for recording or taking a photo. Consumes volume keys only when a shortcut is selected. Does not read screen content.</string>
+    <string name="quick_volume_normal">Normal volume</string>
+    <string name="quick_volume_record">Start or stop recording</string>
+    <string name="quick_volume_photo">Take photo</string>
+    <string name="quick_action_accessibility">Open accessibility settings</string>
+    <string name="quick_volume_action_label">Action</string>
+
+    <!-- Tools page: camera options -->
+    <string-array name="quick_wb_labels">
+        <item>@string/quick_wb_auto</item>
+        <item>@string/quick_wb_incandescent</item>
+        <item>@string/quick_wb_fluorescent</item>
+        <item>@string/quick_wb_warm_fluorescent</item>
+        <item>@string/quick_wb_daylight</item>
+        <item>@string/quick_wb_cloudy</item>
+        <item>@string/quick_wb_twilight</item>
+        <item>@string/quick_wb_shade</item>
+    </string-array>
+
+    <string-array name="quick_effect_labels">
+        <item>@string/quick_effect_none</item>
+        <item>@string/quick_effect_mono</item>
+        <item>@string/quick_effect_negative</item>
+        <item>@string/quick_effect_solarize</item>
+        <item>@string/quick_effect_sepia</item>
+        <item>@string/quick_effect_posterize</item>
+        <item>@string/quick_effect_whiteboard</item>
+        <item>@string/quick_effect_blackboard</item>
+        <item>@string/quick_effect_aqua</item>
+    </string-array>
+
+    <string name="quick_camera_section_title">Camera options</string>
+    <string name="quick_camera_section_desc">Applied to the next video or photo. Only modes this lens supports are listed. Night scene is disabled above 60 fps.</string>
+    <string name="quick_lens_back">Rear lens</string>
+    <string name="quick_lens_front">Front lens</string>
+    <string name="quick_wb_title">White balance</string>
+    <string name="quick_effect_title">Color effect</string>
+    <string name="quick_wb_auto">Auto</string>
+    <string name="quick_wb_incandescent">Incandescent</string>
+    <string name="quick_wb_fluorescent">Fluorescent</string>
+    <string name="quick_wb_warm_fluorescent">Warm fluorescent</string>
+    <string name="quick_wb_daylight">Daylight</string>
+    <string name="quick_wb_cloudy">Cloudy</string>
+    <string name="quick_wb_twilight">Twilight</string>
+    <string name="quick_wb_shade">Shade</string>
+    <string name="quick_effect_none">None</string>
+    <string name="quick_effect_mono">Mono</string>
+    <string name="quick_effect_negative">Negative</string>
+    <string name="quick_effect_solarize">Solarize</string>
+    <string name="quick_effect_sepia">Sepia</string>
+    <string name="quick_effect_posterize">Posterize</string>
+    <string name="quick_effect_whiteboard">Whiteboard</string>
+    <string name="quick_effect_blackboard">Blackboard</string>
+    <string name="quick_effect_aqua">Aqua</string>
+    <string name="quick_night_scene">Night scene</string>
+    <string name="quick_night_scene_unavailable">Night scene is not supported by this lens</string>
+    <string name="quick_camera_caps_failed">Camera capabilities are unavailable</string>
+
+    <!-- Photo page -->
+    <string name="quick_photo_shutter">Shutter</string>
+    <string name="quick_photo_permission">Camera permission is required</string>
+    <string name="quick_photo_internal_failed">Something went wrong</string>
+    <string name="quick_photo_switch">Switch camera</string>
+    <string name="quick_photo_saving">Processing…</string>
+    <string name="quick_photo_saved">Photo saved</string>
+    <string name="quick_photo_failed">Photo failed</string>
+    <string name="quick_photo_disconnected">Camera disconnected</string>
+    <string name="quick_photo_error">Camera error</string>
+    <string name="quick_photo_preview_failed">Preview unavailable</string>
+    <string name="quick_photo_no_camera">No usable camera found</string>
+    <string name="quick_photo_hint">Volume keys also take a photo</string>
+    <string name="quick_schedule_channel">Scheduled recording</string>
+    <string name="quick_schedule_due">Recording schedule is due — tap to start</string>
+    <string name="quick_standby">Recording schedule armed</string>
+    <string name="quick_standby_waiting">Waiting for scheduled recording</string>
+    <string name="quick_standby_stop">Stop standby</string>
+    <string name="quick_schedule_start_failed">Scheduled recording could not start — open the app</string>
+
+    <!-- Trim page -->
+    <string name="quick_trim_desc">Export a new MP4; the original file is never modified.</string>
+    <string name="quick_action_choose">Choose video</string>
+    <string name="quick_action_export">Export clip</string>
+    <string name="quick_action_cancel_export">Cancel export</string>
+    <string name="quick_label_start">Start (s)</string>
+    <string name="quick_label_end">End (s)</string>
+    <string name="quick_trim_lossless">Fast lossless mode — start snaps back to the nearest keyframe</string>
+    <string name="quick_trim_ready">Ready</string>
+    <string name="quick_trim_invalid">Choose a video and a valid range</string>
+    <string name="quick_video_selected">Video selected</string>
+    <string name="quick_trim_preview_failed">Preview unavailable; export may still work</string>
+    <string name="quick_footer_trim_note">Clips are saved to Movies/QuickVideoRecorder</string>
+    <string name="quick_action_cancel">Cancel</string>
+    <string name="quick_trim_channel">Video exports</string>
+    <string name="quick_trim_notification_title">Exporting clip</string>
+    <string name="quick_trim_cancelled">Cancelled</string>
+    <string name="quick_trim_preparing">Preparing video</string>
+    <string name="quick_trim_exporting">Exporting</string>
+    <string name="quick_trim_precise">Precise export</string>
+    <string name="quick_trim_failed">Export failed</string>
+    <string name="quick_trim_unsupported">Unsupported or damaged video</string>
+    <string name="quick_trim_precise_failed">Precise export failed; try lossless mode</string>
+    <string name="quick_trim_precise_cannot_start">Cannot start precise export</string>
+    <string name="quick_trim_invalid_range">Start or end is outside the video</string>
+    <string name="quick_trim_saved">Saved</string>
+    <string name="quick_trim_save_failed">Cannot save the clip</string>
+
+    <!-- Live stream page -->
+    <string name="quick_stream_desc">When enabled, the next camera recording is also pushed to your RTMP or RTMPS ingest. It reuses the recording\'s H.264/AAC stream without re-encoding and outputs FLV. Off by default; the key is kept in app-private storage.</string>
+    <string name="quick_stream_url_hint">rtmps://server/app/stream-key</string>
+    <string name="quick_stream_enable">Enable for the next recording</string>
+    <string name="quick_stream_bad_url">Enter an RTMP or RTMPS address</string>
+    <string name="quick_stream_saved">Saved — applies to the next recording</string>
+    <string name="quick_stream_active">Relay running</string>
+    <string name="quick_stream_idle">Relay idle</string>
+
+    <!-- Scheduled start page -->
+    <string name="quick_schedule_start_desc">Uses the camera and duration saved with the schedule.</string>
+    <string name="quick_action_start_recording">Start recording</string>
+
+    <!-- Hardware shortcut page -->
+    <string name="quick_hardware_working">Opening the camera…</string>
+    <string name="quick_hardware_need_permissions">Grant camera and microphone permissions in the app first</string>
+    <string name="quick_hardware_camera_failed">Cannot start the camera</string>
+</resources>

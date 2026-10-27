@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/screenRoot"
+    style="@style/QuickScreen">
+
+    <LinearLayout style="@style/QuickHeader">
+
+        <ImageView
+            android:id="@+id/btnBack"
+            style="@style/QuickHeaderAction"
+            android:src="@drawable/ic_arrow_back"
+            android:contentDescription="@string/quick_back" />
+
+        <TextView
+            style="@style/QuickHeaderTitle"
+            android:text="@string/quick_tools_title" />
+
+    </LinearLayout>
+
+    <ScrollView style="@style/QuickScroll">
+
+        <LinearLayout style="@style/QuickBody">
+
+            <!-- Recording tools -->
+            <com.google.android.material.card.MaterialCardView style="@style/QuickCard">
+
+                <LinearLayout style="@style/QuickCardBody">
+
+                    <TextView
+                        android:id="@+id/tvToolsLock"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/quick_tools_camera_locked"
+                        android:textColor="@color/redPastel"
+                        android:textSize="12sp"
+                        android:visibility="gone" />
+
+                    <LinearLayout
+                        android:id="@+id/rowPhoto"
+                        style="@style/QuickEntryRow">
+
+                        <ImageView
+                            style="@style/QuickEntryIcon"
+                            android:src="@drawable/ic_camera"
+                            android:contentDescription="@null" />
+
+                        <LinearLayout style="@style/QuickEntryText">
+
+                            <TextView
+                                style="@style/QuickEntryTitle"
+                                android:text="@string/quick_photo_title" />
+
+                            <TextView
+                                style="@style/QuickEntrySubtitle"
+                                android:text="@string/quick_tools_photo_desc" />
+
+                        </LinearLayout>
+
+                        <ImageView
+                            style="@style/QuickEntryChevron"
+                            android:src="@drawable/ic_arrow_right"
+                            android:contentDescription="@null" />
+
+                    </LinearLayout>
+
+                    <View style="@style/QuickEntryDivider" />
+
+                    <LinearLayout
+                        android:id="@+id/rowTrim"
+                        style="@style/QuickEntryRow">
+
+                        <ImageView
+                            style="@style/QuickEntryIcon"
+                            android:src="@drawable/ic_edit_cut"
+                            android:contentDescription="@null" />
+
+                        <LinearLayout style="@style/QuickEntryText">
+
+                            <TextView
+                                style="@style/QuickEntryTitle"
+                                android:text="@string/quick_trim_title" />
+
+                            <TextView
+                                style="@style/QuickEntrySubtitle"
+                                android:text="@string/quick_tools_trim_desc" />
+
+                        </LinearLayout>
+
+                        <ImageView
+                            style="@style/QuickEntryChevron"
+                            android:src="@drawable/ic_arrow_right"
+                            android:contentDescription="@null" />
+
+                    </LinearLayout>
+
+                    <View style="@style/QuickEntryDivider" />
+
+                    <LinearLayout
+                        android:id="@+id/rowStream"
+                        style="@style/QuickEntryRow">
+
+                        <ImageView
+                            style="@style/QuickEntryIcon"
+                            android:src="@drawable/ic_broadcast_on_personal_24"
+                            android:contentDescription="@null" />
+
+                        <LinearLayout style="@style/QuickEntryText">
+
+                            <TextView
+                                style="@style/QuickEntryTitle"
+                                android:text="@string/quick_stream_title" />
+
+                            <TextView
+                                style="@style/QuickEntrySubtitle"
+                                android:text="@string/quick_tools_stream_desc" />
+
+                        </LinearLayout>
+
+                        <ImageView
+                            style="@style/QuickEntryChevron"
+                            android:src="@drawable/ic_arrow_right"
+                            android:contentDescription="@null" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Scheduled recording -->
+            <com.google.android.material.card.MaterialCardView style="@style/QuickCard">
+
+                <LinearLayout style="@style/QuickCardBody">
+
+                    <TextView
+                        style="@style/QuickSectionTitle"
+                        android:text="@string/quick_schedule_title" />
+
+                    <TextView
+                        style="@style/QuickSectionNote"
+                        android:text="@string/quick_schedule_desc" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnScheduleDate"
+                        style="@style/QuickButtonOutlined"
+                        app:icon="@drawable/ic_calendar" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/QuickField"
+                        android:hint="@string/quick_hint_duration">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etDuration"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="number" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/swDaily"
+                        style="@style/QuickSwitch"
+                        android:text="@string/quick_schedule_daily" />
+
+                    <LinearLayout style="@style/QuickRow">
+
+                        <TextView
+                            style="@style/QuickRowLabel"
+                            android:text="@string/quick_label_camera" />
+
+                        <Spinner
+                            android:id="@+id/spScheduleCamera"
+                            style="@style/QuickSpinner" />
+
+                    </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnAlarms"
+                        style="@style/QuickButtonText"
+                        app:icon="@drawable/ic_notifications"
+                        android:text="@string/quick_action_alarms" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnSaveSchedule"
+                            style="@style/QuickButton"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="0dp"
+                            android:layout_weight="1"
+                            app:icon="@drawable/ic_check"
+                            android:text="@string/quick_action_save_schedule" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnArmStandby"
+                            style="@style/QuickButtonTonal"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="0dp"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            app:icon="@drawable/ic_clock"
+                            android:text="@string/quick_action_arm" />
+
+                    </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnCancelSchedule"
+                        style="@style/QuickButtonText"
+                        app:icon="@drawable/ic_close"
+                        android:text="@string/quick_action_cancel_schedule" />
+
+                    <TextView
+                        android:id="@+id/tvScheduleStatus"
+                        style="@style/QuickStatus" />
+
+                    <TextView
+                        style="@style/QuickSectionNote"
+                        android:layout_marginTop="6dp"
+                        android:text="@string/quick_schedule_standby_desc" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Volume keys -->
+            <com.google.android.material.card.MaterialCardView style="@style/QuickCard">
+
+                <LinearLayout style="@style/QuickCardBody">
+
+                    <TextView
+                        style="@style/QuickSectionTitle"
+                        android:text="@string/quick_volume_title" />
+
+                    <TextView
+                        style="@style/QuickSectionNote"
+                        android:text="@string/quick_volume_description" />
+
+                    <LinearLayout style="@style/QuickRow">
+
+                        <TextView
+                            style="@style/QuickRowLabel"
+                            android:text="@string/quick_volume_action_label" />
+
+                        <Spinner
+                            android:id="@+id/spVolumeAction"
+                            style="@style/QuickSpinner" />
+
+                    </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnAccessibility"
+                        style="@style/QuickButtonText"
+                        app:icon="@drawable/ic_volume_up_24"
+                        android:text="@string/quick_action_accessibility" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Camera options -->
+            <com.google.android.material.card.MaterialCardView style="@style/QuickCard">
+
+                <LinearLayout style="@style/QuickCardBody">
+
+                    <TextView
+                        style="@style/QuickSectionTitle"
+                        android:text="@string/quick_camera_section_title" />
+
+                    <TextView
+                        style="@style/QuickSectionNote"
+                        android:text="@string/quick_camera_section_desc" />
+
+                    <LinearLayout style="@style/QuickRow">
+
+                        <TextView
+                            style="@style/QuickRowLabel"
+                            android:text="@string/quick_label_camera" />
+
+                        <Spinner
+                            android:id="@+id/spLens"
+                            style="@style/QuickSpinner" />
+
+                    </LinearLayout>
+
+                    <LinearLayout android:id="@+id/profiles"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</LinearLayout>

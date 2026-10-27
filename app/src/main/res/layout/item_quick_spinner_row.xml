@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/QuickRow">
+
+    <TextView
+        android:id="@+id/tvRowLabel"
+        style="@style/QuickRowLabel" />
+
+    <Spinner
+        android:id="@+id/spRowValue"
+        style="@style/QuickSpinner" />
+
+</LinearLayout>

@@ -45,6 +45,26 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.ViewCompat;
 
 public class MainActivity extends AppCompatActivity {
+    @Override public boolean dispatchKeyEvent(android.view.KeyEvent event) {
+        String action = com.fadcam.quick.CameraProfiles.preferences(this)
+                .getString("volume_action", "off");
+        if (!com.fadcam.quick.VolumeKeyService.isShortcut(event, !"off".equals(action))) {
+            return super.dispatchKeyEvent(event);
+        }
+        if (event.getAction() == android.view.KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
+            if ("photo".equals(action)) {
+                startActivity(new Intent(this, com.fadcam.quick.PhotoActivity.class)
+                        .putExtra("auto_capture", true));
+            } else {
+                try { com.fadcam.quick.QuickActions.toggleRecording(this); }
+                catch (RuntimeException error) {
+                    Log.e("QuickVolume", "Cannot start recording from volume key", error);
+                    Toast.makeText(this, "Check camera and microphone permissions", Toast.LENGTH_LONG).show();
+                }
+            }
+        }
+        return true;
+    }
 
     private ViewPager2 viewPager;
     private BottomNavigationView bottomNavigationView;
@@ -230,14 +250,6 @@ public class MainActivity extends AppCompatActivity {
      */
     public void refreshFeatureBadges() {
         updateFeatureBadgeVisibility();
-    }
-
-    /**
-     * Check if Pro feature badge should be shown.
-     * Called from HomeFragment to determine badge visibility.
-     */
-    public boolean shouldShowProBadge() {
-        return NewFeatureManager.shouldShowBadge(this, "pro");
     }
 
     /**

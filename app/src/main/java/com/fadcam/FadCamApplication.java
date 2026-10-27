@@ -10,9 +10,13 @@ import android.content.Intent;
 import android.content.ComponentName;
 
 public class FadCamApplication extends Application implements LifecycleObserver {
+    private static volatile FadCamApplication instance;
+    public static FadCamApplication getAppContext() { return instance; }
+
     @Override
     public void onCreate() {
         super.onCreate();
+        instance = this;
         ProcessLifecycleOwner.get().getLifecycle().addObserver(this);
     }
 

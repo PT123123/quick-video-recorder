@@ -286,7 +286,7 @@
         <item>Long-press the preview area to disable it.</item>
         <item>Enable location in settings for location data in the watermark. It will embed the precise longitude and latitude.</item>
         <item>Yes, preferences and all settings are saved and applied seamlessly.</item>
-        <item>This feature is coming soon.</item>
+        <item>Open Settings → Quick recording tools to schedule a recording. Arm standby while the app is visible for automatic background recording.</item>
         <item>Check the official GitHub repo for updates.</item>
         <item></item>
     </string-array>
@@ -483,7 +483,7 @@
     <string name="arabic_date_description_english">Full English</string>
     <string name="arabic_date_description_default">Full Arabic (Default)</string>
 
-    <string name="shortcuts_helper_text">Add shortcuts from above. They also work with automation apps (e.g., MacroDroid) to trigger actions like mapping volume buttons.</string>
+    <string name="shortcuts_helper_text">Add shortcuts from above. Built-in volume button controls are available in Settings → Quick recording tools. Shortcuts also work with automation apps.</string>
     <string name="shortcuts_add_to_home">Add to Home screen</string>
     <string name="shortcuts_sheet_helper">Your launcher will prompt for placement.</string>
     <string name="shortcuts_and_widgets">Shortcuts &amp; Widgets</string>
@@ -640,7 +640,6 @@
     <string name="theme_snowveil">Snow Veil</string>
     <string name="remote_access_title">Remote Access/Control</string>
     <string name="remote_toast_coming_soon">Coming soon! In Sha Allah</string>
-    <string name="coming_soon_toast">Coming soon! In Sha Allah</string>
     <string name="remote_coming_soon">Remote control for FadCam is coming soon.</string>
     <string name="remote_feature_description">Pair FadCam clients using a QR code for secure, local-network remote control: start/stop recording, preview, zoom, switch camera, and more—all with end-to-end encryption.</string>
     <string name="faditor_mini_title">Faditor Mini</string>
@@ -850,19 +849,14 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
     <string name="permissions_required">Permissions Required</string>
     <string name="permissions_description">FadCam needs access to your camera, microphone, and storage to record and save videos.</string>
     <string name="grant_permissions">Grant Permissions</string>
-    <string name="permissions_note">You must grant all permissions to continue.</string>
+    <string name="permissions_note">Skipped permissions are requested again when a feature needs them.</string>
     <string name="permissions_granted">All permissions granted!</string>
+    <string name="onboarding_done">Get started</string>
 
     <string name="open_settings">Open Settings</string>
 
     <string name="disable_battery_optimization">Disable Battery Optimization</string>
 
-    <string name="onboarding_human_title">Verify if you are a human</string>
-    <string name="onboarding_human_desc">Hmmmm... alright. These rules are non-negotiable. If you can\'t agree, please uninstall FadCam right now.</string>
-    <string name="onboarding_human_checkbox1">I won\'t use FadCam to break any laws, invade anyone\'s privacy, or be a creep. The dev\'s out of the picture if I mess up. (That\'s on me.)</string>
-    <string name="onboarding_human_checkbox2">I already love FadCam before even using it. (Not optional)</string>
-    <string name="onboarding_human_checkbox3">I agree to the Privacy Policy</string>
-    <string name="onboarding_human_button">Let me in!</string>
 
 
 
@@ -1197,31 +1191,44 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
     <string name="new_project">New Project</string>
     <string name="delete">Delete</string>
 
-    <!-- FadCam Pro Strings -->
-    <string name="fadcam_pro_title">FadCam Pro</string>
-    <string name="fadcam_pro_subtitle">Premium features for complete discretion</string>
-    <string name="fadcam_pro_get_button">Get FadCam Pro</string>
-    <string name="fadcam_pro_free">Free</string>
-    <string name="fadcam_pro_column_label">Pro</string>
-    <string name="fadcam_pro_proplus_label">Pro+</string>
-    <string name="fadcam_pro_lab_label">Lab</string>
-    <string name="fadcam_pro_plus_label">Pro</string>
-    <string name="fadcam_pro_early_bird">🎉 Free until December 23, 2025! After that, get lifetime access for just $15.</string>
-    <string name="fadcam_pro_paid_offer">After December 23, 2025, get Lifetime Access for $15 — one-time payment, forever updates.</string>
-    <string name="fadcam_pro_benefit_early_access">Early access: Get the latest version before public release</string>
-    <string name="fadcam_pro_benefit_lifetime_updates">Lifetime updates: Always receive new features, improvements, and bug fixes</string>
-    <string name="fadcam_pro_benefit_support">Instant support: Direct help through tickets via Discord</string>
-    <string name="fadcam_pro_coming_soon">Pro+ and Lab features coming soon with custom icon uploads, custom app names, and FadDrive cloud sync.</string>
-    <string name="fadcam_pro_support_message">FadCam will always remain free, with no ads and no tracking. I handle the entire project on my own, and it takes ongoing time and work. Upgrading to Pro (currently free) helps support development, and in return I’m able to offer additional value through the Pro features on top of the full free version. Thank you for supporting the project :)</string>
-    <string name="fadcam_pro_separate_apk">Standalone app • Works alongside FadCam</string>
-    <string name="fadcam_pro_feature_everything_icon">Everything</string>
-    <string name="fadcam_pro_feature_everything">Everything</string>
-    <string name="fadcam_pro_feature_custom_icon">Custom App Icon</string>
-    <string name="fadcam_pro_feature_notification_icon">Notification Discreet Icon</string>
-    <string name="fadcam_pro_feature_user_icon">User Uploaded Icon</string>
-    <string name="fadcam_pro_feature_app_name">Custom App Name</string>
-    <string name="fadcam_pro_feature_faddrive">FadDrive Cloud Sync</string>
-    <string name="fadcam_pro_header_button">Pro</string>
+    <!-- FadMic (microphone recording) -->
+    <string name="fadmic_title">FadMic</string>
+    <string name="fadmic_action_start">Record</string>
+    <string name="fadmic_action_pause">Pause</string>
+    <string name="fadmic_action_resume">Resume</string>
+    <string name="fadmic_action_discard">Discard</string>
+    <string name="fadmic_action_save_stop">Save</string>
+    <string name="fadmic_action_play">Play</string>
+    <string name="fadmic_action_rename">Rename</string>
+    <string name="fadmic_action_delete">Delete</string>
+    <string name="fadmic_status_idle">Ready</string>
+    <string name="fadmic_status_recording">Recording…</string>
+    <string name="fadmic_status_paused">Paused</string>
+    <string name="fadmic_label_bitrate">Bitrate</string>
+    <string name="fadmic_label_source">Source</string>
+    <string name="fadmic_bitrate_format">%1$d kbps</string>
+    <string name="fadmic_stereo">Stereo</string>
+    <string name="fadmic_source_mic">Microphone</string>
+    <string name="fadmic_source_camcorder">Camcorder</string>
+    <string name="fadmic_source_voice_communication">Voice call</string>
+    <string name="fadmic_source_voice_recognition">Voice recognition</string>
+    <string name="fadmic_storage_note">Saved as .m4a (AAC) in Music/QuickVideoRecorder</string>
+    <string name="fadmic_list_empty">No recordings yet</string>
+    <string name="fadmic_footer_count">%1$d recordings · %2$s total</string>
+    <string name="fadmic_notification_recording">Recording audio</string>
+    <string name="fadmic_notification_paused">Recording paused</string>
+    <string name="fadmic_channel_name">Microphone recording</string>
+    <string name="fadmic_error_start_failed">Microphone is busy or unavailable; recording did not start</string>
+    <string name="fadmic_error_pause_failed">This device does not support pausing a recording</string>
+    <string name="fadmic_error_save_failed">Could not save the recording</string>
+    <string name="fadmic_saved">Saved %1$s</string>
+    <string name="fadmic_need_permission">Microphone permission is required</string>
+    <string name="fadmic_rename_title">Rename recording</string>
+    <string name="fadmic_delete_title">Delete recording?</string>
+    <string name="fadmic_delete_message">%1$s will be removed from the device.</string>
+    <string name="fadmic_discarded">Recording discarded</string>
+    <string name="fadmic_delete_failed">Could not delete</string>
+    <string name="fadmic_rename_failed">Could not rename</string>
 
     <!-- Video Player Info Bottom Sheet -->
     <string name="player_info_title">About the Video Player</string>

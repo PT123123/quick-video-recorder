@@ -65,11 +65,6 @@ public class HomeFragmentHelper {
             public void onModeSelected(String mode) {
                 handleModeSelection(mode);
             }
-
-            @Override
-            public void onComingSoonRequested(String modeName) {
-                handleComingSoonRequest(modeName);
-            }
         });
 
         // Initialize the component
@@ -105,8 +100,9 @@ public class HomeFragmentHelper {
                 break;
 
             case Constants.MODE_FADMIC:
-                // Future: Handle mic recording mode
-                Log.d(TAG, "FadMic mode will be implemented in future");
+                // FadMic mode - microphone-only recording
+                Log.d(TAG, "FadMic mode selected");
+                recreateHomeFragment();
                 break;
         }
     }
@@ -144,17 +140,6 @@ public class HomeFragmentHelper {
         } catch (Exception e) {
             Log.e(TAG, "Error recreating home fragment", e);
         }
-    }
-
-    /**
-     * Handle coming soon requests
-     * 
-     * @param modeName The name of the mode that's coming soon
-     */
-    private void handleComingSoonRequest(String modeName) {
-        Log.d(TAG, "Coming soon requested for: " + modeName);
-        // Toast is already shown by the component
-        // Future: Could track analytics or show more detailed info
     }
 
     /**

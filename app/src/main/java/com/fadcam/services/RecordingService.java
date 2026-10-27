@@ -115,6 +115,9 @@ public class RecordingService extends Service {
     private CameraDevice cameraDevice;
     private CameraCaptureSession captureSession;
     private CaptureRequest.Builder captureRequestBuilder;
+    private long quickScheduledDuration;
+    private static volatile boolean quickStandbyArmed;
+    public static boolean isQuickStandbyArmed() { return quickStandbyArmed; }
     private CameraCharacteristics currentCameraCharacteristics;
     private Surface previewSurface; // Surface from UI if preview enabled
     private boolean previewSurfaceAdded = false; // Flag to track if preview surface was added to session
@@ -548,6 +551,16 @@ public class RecordingService extends Service {
         }
         Log.d(TAG, "onStartCommand received: Action=" + intent.getAction());
         String action = intent.getAction();
+        if ("com.fadcam.quick.ARM".equals(action)) {
+            quickStandbyArmed = true;
+            if (recordingState == RecordingState.NONE) showQuickStandbyNotification();
+            return START_NOT_STICKY;
+        }
+        if ("com.fadcam.quick.DISARM".equals(action)) {
+            quickStandbyArmed = false;
+            if (recordingState == RecordingState.NONE) checkIfServiceCanStop();
+            return START_NOT_STICKY;
+        }
         if (action == null) {
             Log.w(TAG, "onStartCommand: Action is null.");
             return START_STICKY;
@@ -625,6 +638,9 @@ public class RecordingService extends Service {
 
             // Only proceed if we're in NONE state
             if (recordingState == RecordingState.NONE) {
+                com.fadcam.quick.ScheduleController.clearStop(this);
+                quickScheduledDuration = Math.max(0, Math.min(86400000L,
+                        intent.getLongExtra("quick_duration_ms", 0)));
                 // Update the UI and Service state atomically
                 recordingState = RecordingState.STARTING;
                 sharedPreferencesManager.setRecordingInProgress(true);
@@ -851,6 +867,8 @@ public class RecordingService extends Service {
 
     @Override
     public void onDestroy() {
+        quickStandbyArmed = false;
+        com.fadcam.quick.ScheduleController.clearStop(this);
         Log.d(TAG, "onDestroy: Service being destroyed...");
 
         // Stop any active reconnection attempts
@@ -925,6 +943,12 @@ public class RecordingService extends Service {
 
     // --- Core Recording Logic ---
     private void stopRecording() {
+        if (quickScheduledDuration > 0) {
+            com.fadcam.quick.ScheduleController.notifyUser(this,
+                    getString(R.string.quick_schedule_start_failed));
+        }
+        com.fadcam.quick.ScheduleController.clearStop(this);
+        quickScheduledDuration = 0;
         if (isStopping) {
             Log.w(TAG, "stopRecording: Already in stopping process, ignoring duplicate call");
             return;
@@ -942,7 +966,7 @@ public class RecordingService extends Service {
         if (recordingState == RecordingState.NONE) {
             Log.d(TAG, "stopRecording called but state is already NONE, just cleaning up");
             sharedPreferencesManager.setRecordingInProgress(false);
-            if (!isWorkingInProgress())
+            if (!isWorkingInProgress() && !keepQuickStandby())
                 stopSelf();
             if (recordingWakeLock != null && recordingWakeLock.isHeld())
                 recordingWakeLock.release();
@@ -966,6 +990,7 @@ public class RecordingService extends Service {
         // Notify RemoteStreamManager that recording stopped
         try {
             com.fadcam.streaming.RemoteStreamManager.getInstance().stopRecording();
+            com.fadcam.streaming.RtmpPublisher.getInstance().stop();
             Log.i(TAG, "🛑 RemoteStreamManager notified: recording stopped");
         } catch (Exception e) {
             Log.e(TAG, "Failed to notify RemoteStreamManager about recording stop", e);
@@ -981,8 +1006,10 @@ public class RecordingService extends Service {
 
         // Stop foreground service and cancel notification early to improve
         // responsiveness
-        stopForeground(true);
-        cancelNotification();
+        if (!keepQuickStandby()) {
+            stopForeground(true);
+            cancelNotification();
+        }
 
         // Use a background thread for resource cleanup to avoid blocking the main
         // thread
@@ -1203,6 +1230,10 @@ public class RecordingService extends Service {
      * finishes).
      */
     private void checkIfServiceCanStop() {
+        if (keepQuickStandby()) {
+            showQuickStandbyNotification();
+            return;
+        }
         // Read volatile flag and check state atomically as best as possible
 
         Log.d(TAG, "checkIfServiceCanStop: RecordingState=" + recordingState + ", FfmpegTasks="
@@ -2358,8 +2389,40 @@ public class RecordingService extends Service {
         }
     }
 
+    private boolean keepQuickStandby() {
+        return quickStandbyArmed && com.fadcam.quick.CameraProfiles.preferences(this)
+                .getBoolean("schedule_enabled", false);
+    }
+
+    private void showQuickStandbyNotification() {
+        android.app.PendingIntent open = android.app.PendingIntent.getActivity(this, 3104,
+                new Intent(this, com.fadcam.quick.QuickToolsActivity.class),
+                android.app.PendingIntent.FLAG_IMMUTABLE);
+        android.app.PendingIntent disarm = android.app.PendingIntent.getService(this, 3105,
+                new Intent(this, RecordingService.class).setAction("com.fadcam.quick.DISARM"),
+                android.app.PendingIntent.FLAG_IMMUTABLE);
+        android.app.Notification notification = new NotificationCompat.Builder(this, CHANNEL_ID)
+                .setSmallIcon(R.drawable.ic_notification_icon)
+                .setContentTitle(getString(R.string.quick_standby))
+                .setContentText(getString(R.string.quick_standby_waiting))
+                .setContentIntent(open).setOngoing(true)
+                .addAction(0, getString(R.string.quick_standby_stop), disarm).build();
+        try {
+            if (Build.VERSION.SDK_INT >= 29) {
+                startForeground(NOTIFICATION_ID, notification,
+                        ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA | ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE);
+            } else startForeground(NOTIFICATION_ID, notification);
+        } catch (RuntimeException error) {
+            quickStandbyArmed = false;
+            Log.e(TAG, "Cannot arm scheduled camera service", error);
+            com.fadcam.quick.ScheduleController.notifyUser(this, "Cannot arm standby: check camera permissions");
+            stopSelf();
+        }
+    }
+
     private void setupRecordingInProgressNotification() {
-        if (ActivityCompat.checkSelfPermission(this,
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                && ActivityCompat.checkSelfPermission(this,
                 android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             Log.w(TAG, "POST_NOTIFICATIONS permission not granted, skipping notification setup.");
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -3119,6 +3182,9 @@ public class RecordingService extends Service {
     private void applySavedCameraPrefsToBuilder(CaptureRequest.Builder builder) {
         if (builder == null || sharedPreferencesManager == null)
             return;
+        com.fadcam.quick.CameraProfiles.apply(this, builder, currentCameraCharacteristics,
+                sharedPreferencesManager.getSpecificVideoFrameRate(
+                        sharedPreferencesManager.getCameraSelection()) > 60);
         try {
             // CRITICAL: Always enable AE mode for exposure compensation to work
             builder.set(CaptureRequest.CONTROL_AE_MODE, CaptureRequest.CONTROL_AE_MODE_ON);
@@ -3340,6 +3406,10 @@ public class RecordingService extends Service {
      * Handle common tasks after any session is configured
      */
     private void handleSessionConfigured() {
+        if (quickScheduledDuration > 0) {
+            com.fadcam.quick.ScheduleController.armStop(this, quickScheduledDuration);
+            quickScheduledDuration = 0;
+        }
         // Handle recording states
         if (recordingState == RecordingState.STARTING) {
             try {

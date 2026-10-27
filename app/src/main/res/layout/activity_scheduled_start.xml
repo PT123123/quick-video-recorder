@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/screenRoot"
+    style="@style/QuickScreen">
+
+    <LinearLayout style="@style/QuickHeader">
+
+        <TextView
+            style="@style/QuickHeaderTitle"
+            android:text="@string/quick_schedule_start_title" />
+
+    </LinearLayout>
+
+    <ScrollView style="@style/QuickScroll">
+
+        <LinearLayout style="@style/QuickBody">
+
+            <com.google.android.material.card.MaterialCardView style="@style/QuickCard">
+
+                <LinearLayout style="@style/QuickCardBody">
+
+                    <TextView
+                        style="@style/QuickSectionNote"
+                        android:text="@string/quick_schedule_start_desc" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnStart"
+                        style="@style/QuickButton"
+                        app:icon="@drawable/ic_camera"
+                        android:text="@string/quick_action_start_recording" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</LinearLayout>

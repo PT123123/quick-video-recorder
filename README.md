@@ -1,3 +1,8 @@
+> **Custom Quick Video Recorder build:** scheduled/daily recording, hardware volume controls,
+> standalone photos, precise/lossless clipping and hardware camera profiles are available.
+> Open **Settings → Quick recording tools**. See [QUICK_TOOLS.md](QUICK_TOOLS.md) for setup,
+> build instructions and device-dependent limitations. The upstream README is retained below.
+
 <div align="center">
     
 <!-- <img src="https://github.com/user-attachments/assets/9c1c7f9e-8798-4baa-b803-fa82cf1a6bd7" style="width: 700px; height: auto;" >  this is the old banner -->
@@ -12,9 +17,6 @@
 
 > [!Tip]
 > This project is part of the [FadSec Lab suite](https://github.com/fadsec-lab). <br> Discover our focus on ad-free, privacy-first applications and stay updated on future releases!
-
-> [!Note]
-> Unlock FadCam Pro with lifetime access: [Purchase here](https://www.patreon.com/cw/Fadedx/shop)
 
 
                 
@@ -431,3 +433,10 @@ We look forward to your contributions!
 
 
 
+
+### Advanced RTMP live publishing
+The custom build includes an opt-in RTMP/RTMPS relay under Quick recording tools → Advanced live stream. It uses the current H.264/AAC camera recording and FFmpegKit to package FLV without video re-encoding. This needs a compatible ingest URL and network connection; this build has not been end-to-end tested against a streaming server.
+
+
+### Publishing to the local LAN repository
+On this Windows development machine, run `just release` to build the universal Quick Video Recorder package, choose a versionCode above the current `com.fadcam.beta` entry in the configured lanrepo index, publish it with `lanpub`, and display the updated repository status. The recipe uses the custom app's existing debug variant and signing identity for private LAN distribution; it is not a public production release. `LANREPO_REPO` can override the lanrepo folder when needed.

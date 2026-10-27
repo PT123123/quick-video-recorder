@@ -56,6 +56,8 @@ public class ViewPagerAdapter extends FragmentStateAdapter {
         if (Constants.MODE_FADREC.equals(currentMode)) {
             // FadRec mode - create screen recording fragment
             return FadRecHomeFragment.newInstance();
+        } else if (Constants.MODE_FADMIC.equals(currentMode)) {
+            return new FadMicHomeFragment();
         } else {
             // FadCam mode (default) - create camera recording fragment
             return new HomeFragment();
