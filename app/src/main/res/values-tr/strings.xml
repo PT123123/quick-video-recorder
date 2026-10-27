@@ -1,0 +1,575 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="auto_delete_immediate">Anında</string>
+    <string name="trash_auto_delete_info_immediate">Öğeler anında silinir.</string>
+    <string name="check_for_updates">Güncellemeleri Kontrol Et</string>
+    <string name="fadsec_info">FadCam, FadSec Lab paketinin bir parçasıdır. Daha fazla bilgi için aşağıda \'kaynak kodu görüntüle\' seçeneğine tıklayın.</string>
+
+    <string name="app_description">
+    <![CDATA[
+    FadCam, herhangi bir veri izleme veya toplama yapmadan gizliliğe öncelik veren, reklamsız ve açık kaynaklı bir video kayıt uygulamasıdır. Yalnızca GitHub ve README\'de belirtilen resmi bağlantılar üzerinden erişilebilir.
+    <br/><br/>
+    FadCam, <font color="#cfbafd">HowToMen</font> ve <font color="#cfbafd">Xtream Droid</font> gibi popüler YouTube kanallarında yer almış, ayrıca <font color="#cfbafd">GrapheneOS</font> ve 55+ diğer önemli platformda tartışılmıştır.
+    ]]>
+</string>
+
+    <string name="view_source_code">Kaynak Kodu Görüntüle</string>
+    <string name="buy_me_a_coffee">Bana bir kahve ısmarla ☕</string>
+    <string name="contact">İletişim</string>
+    <string name="send_email">E-posta gönder</string>
+    <string name="join_community">Yardım, fikir paylaşımı ve gelecek uygulama güncellemeleri için topluluğa katıl</string>
+    <string name="privacy_information">Gizlilik Bilgileri</string>
+    <string name="copyright_info"> 2024 https://fadcam.faded.dev\nGPL-3.0 lisansı altında</string>
+    <string-array name="video_resolutions_keys">
+        <item>7680x4320</item> <!-- 8K -->
+        <item>3840x2160</item> <!-- 4K -->
+        <item>2560x1440</item> <!-- 2K -->
+        <item>1920x1080</item> <!-- FHD -->
+        <item>1280x720</item> <!-- HD -->
+        <item>640x480</item> <!-- SD -->
+        <item>720x480</item> <!-- SD -->
+        <item>480x360</item> <!-- SD -->
+    </string-array>
+    <string-array name="video_resolutions_values">
+        <item>8K</item>  <!-- 8K -->
+        <item>4K</item>  <!-- 4K -->
+        <item>2K</item>  <!-- 2K -->
+        <item>FHD</item> <!-- Full HD -->
+        <item>HD</item>  <!-- High Definition -->
+        <item>SD</item>  <!-- Standard Definition -->
+        <item>SD</item>  <!-- Standard Definition -->
+        <item>SD</item>  <!-- Standard Definition -->
+    </string-array>
+    <integer-array name="video_framerate_array">
+        <item name="24">24</item>
+        <item name="30">30</item>
+        <item name="60">60</item>
+        <item name="90">90</item>
+    </integer-array>
+    <string name="mainpage_storage_indicator" formatted="false">\n    <![CDATA[
+    <font color=\'#FFFFFF\' style=\'font-size:16sp;\'><b>Kullanılabilir:</b></font><br>
+    <font color=\'#CCCCCC\' style=\'font-size:14sp;\'>%.2f GB / %.2f GB</font><br><br>
+    <font color=\'#FFFFFF\' style=\'font-size:16sp;\'><b>Tahmini Kayıt Süresi:</b></font><br>
+    <font color=\'#CCCCCC\' style=\'font-size:14sp;\'>FHD: %s<br>HD: %s<br>SD: %s</font><br><br>
+    <font color=\'#FFFFFF\' style=\'font-size:16sp;\'><b>Geçen Süre:</b></font><br>
+    <font color=\'#77DD77\' style=\'font-size:14sp;\'>%02d:%02d</font><br>
+    <font color=\'#FFFFFF\' style=\'font-size:16sp;\'><b>Kalan Süre:</b></font><br>
+    <font color=\'#E43C3C\' style=\'font-size:14sp;\'>%s</font>
+    ]]>\n</string>
+    <string-array name="tips_widget">
+        <item>1/11 | Önizlemeyi devre dışı bırakmak için uzun basın.</item>
+        <item>2/11 | Saat görünümünü seçmek için tarih bileşenine uzun basın.</item>
+        <item>3/11 | Depolama bileşeni, kayıt alanını gerçek zamanlı olarak günceller.</item>
+        <item>4/11 | İstatistik bileşeni, toplam video sayısını ve kullanılan alanı gösterir.</item>
+        <item>5/11 | Video kalitesini ayarlardan değiştirin (HD, SD, FHD).</item>
+        <item>6/11 | Depolama alanı mı az? Daha fazla kayıt süresi için video kalitesini ayarlayın.</item>
+        <item>7/11 | Ayarlardan videolara filigran ekleyin.</item>
+        <item>8/11 | Ayarlardan filigrana hassas konum bilgisi ekleyin.</item>
+        <item>9/11 | Ön kamera ile kayıt mı yapıyorsunuz? Ayarlardan seçin.</item>
+        <item>10/11 | Tercihleriniz kaydedilir ve sorunsuzca uygulanır.</item>
+        <item>11/11 | Yardıma mı ihtiyacınız var? Hakkında bölümünden Discord\'umuza katılın.</item>
+    </string-array>
+    <string name="mainpage_video_info" formatted="false">\n    <![CDATA[
+    <font color=\'#FFFFFF\' style=\'font-size:12sp;\'><b>Videolar: </b></font>
+    <font color=\'#D3D3D3\' style=\'font-size:11sp;\'>%d</font><br>
+    <font color=\'#FFFFFF\' style=\'font-size:12sp;\'>Kullanılan</font>
+    <font color=\'#D3D3D3\' style=\'font-size:11sp;\'>%s</font>
+    ]]>\n</string>
+    <string name="button_start">Başlat</string>
+    <string name="button_pause">Duraklat</string>
+    <string name="button_stop">Durdur</string>
+    <string name="button_resume">Devam Et</string>
+    <string name="video_recording_started">Kayıt başladı</string>
+    <string name="video_recording_stopped">Kayıt durduruldu</string>
+    <string name="video_recording_paused">Kayıt duraklatıldı</string>
+    <string name="video_recording_resumed">Kayıt devam etti</string>
+    <string name="current_camera">Mevcut kamera</string>
+    <string name="back">Arka</string>
+    <string name="front">Ön</string>
+    <string name="video_menu_del">Sil</string>
+    <string name="video_menu_save">Galeriye Kaydet</string>
+    <string name="video_menu_rename">Yeniden Adlandır</string>
+    <string name="records_title">Kayıtlar</string>
+    <string name="nav_home">Ana Sayfa</string>
+    <string name="nav_records">Kayıtlar</string>
+    <string name="nav_settings">Ayarlar</string>
+    <string name="nav_about">Hakkında</string>
+    <string name="nav_remote">Uzaktan</string>
+    <string name="button_settings_readme">Beni Oku</string>
+    <string name="setting_cam_title">Kamera Seçimi</string>
+    <string name="note_cam_sele">Kamera seçin \n(Varsayılan: Arka)</string>
+    <string name="button_settings_cam_back">Arka</string>
+    <string name="button_settings_cam_front">Ön</string>
+    <string name="setting_quailty_title">Video Kalitesi</string>
+    <string name="note_quailty">Kalite seçin\n(Varsayılan: HD)</string>
+    <string name="setting_watermark">Filigran</string>
+    <string name="note_watermark">Filigran seçeneğini belirleyin\n(Varsayılan: Zaman Damgası ile FadCam)</string>
+    <string name="note_watermark_extra">Hızlı kaydetme için \'Filigran Yok\' seçeneğini tercih edin. Filigran eklemek mi istiyorsunuz? Beklemeye değer, sadece biraz daha uzun sürüyor!</string>
+    <string name="setting_location_title">Konum Verileri</string>
+    <string name="note_location">Filigrana konum verileri ekleyin. \nGPS\'in etkin olması gerekir \n(Varsayılan: Devre Dışı)</string>
+    <string name="note_location_extra">Filigrana enlem ve boylam verileri eklemek için telefonun GPS\'ini etkinleştirin.</string>
+    <string name="button_setting_review">Bir İnceleme Yazın 🌟</string>
+    <string name="dialog_clock_title">Saat Görünümünü Seçin</string>
+    <string name="dialog_clock_timeonly">Sadece Saat</string>
+    <string name="dialog_clock_englishtime">İngilizce Tarih ve Saat</string>
+    <string name="dialog_clock_Islamic_calendar">İslami Takvim Tarihi</string>
+    <string name="ui_preview_area">Önizleme Alanı</string>
+    <string-array name="easter_eggs_array">
+        <item>Uyarı! Burası kısıtlı bir alan. Erişim için kayıt yapmaya başlayın.</item>
+        <item>Gizli düğmeyi buldunuz! Hiçbir şey yapmıyor haha</item>
+        <item>Acele edin! Sistem patlamak üzere… ya da belki sadece sakinleşmek için bir kayda ihtiyacı var.</item>
+        <item>Şimdi bu biraz garip oldu…</item>
+        <item>Bugatti\'nizin rengi ne?</item>
+        <item>Ben sizin yaptığınızı yapmak için programlanmadım. Bekleyin, beni hacklemeye mi çalışıyorsunuz?</item>
+    </string-array>
+    <string-array name="questions_array" tools:ignore="InconsistentArrays">
+        <item>FERAGATNAME</item>
+        <item>FadCam kullanıcı verisi topluyor mu?</item>
+        <item>FadCam\'de reklam var mı?</item>
+        <item>FadCam neden konum erişimi istiyor?</item>
+        <item>İnternet izni neden gerekiyor?</item>
+        <item>Herhangi bir veri harici sunucularda saklanıyor mu?</item>
+        <item>Kayıttan sonra videolarıma ne oluyor?</item>
+        <item>FadCam verilerimi üçüncü taraflarla paylaşıyor mu?</item>
+        <item> </item>
+        <item> </item>
+        <item>Genel</item>
+        <item>Filigran ekleme neden uzun sürüyor?</item>
+        <item>Video kalitesini nasıl değiştirebilirim?</item>
+        <item>Önizlemeyi devre dışı bırakabilir miyim?</item>
+        <item>Konumumu filigrana nasıl eklerim?</item>
+        <item>Tercihlerim kaydediliyor mu?</item>
+        <item>Kayıtları zamanlayabilir miyim?</item>
+        <item>Uygulamayı nasıl güncellerim?</item>
+        <item> </item>
+    </string-array>
+    <string-array name="answers_array" tools:ignore="InconsistentArrays">
+        <item>FadCam, bu yazılımın etik dışı veya yasa dışı kullanımını onaylamaz veya desteklemez. Yetkisiz gözetim veya gizliliğin ihlali gibi kötüye kullanımlar kesinlikle kurallarımıza aykırıdır. Yazarlar, uygulamanın kötüye kullanımından sorumlu değildir.
+        </item>
+        <item>Hayır, FadCam herhangi bir kullanıcı verisi toplamaz.</item>
+        <item>Hayır, FadCam tamamen reklamsızdır.</item>
+        <item>Filigranlarınıza konum bilgisi eklemek için.</item>
+        <item>Otomatik güncelleme kontrolü için.</item>
+        <item>Hayır, tüm veriler cihazınızda saklanır.</item>
+        <item>Videolarınız cihazınızda yerel olarak saklanır.</item>
+        <item>Hayır, FadCam hiç veri paylaşmaz veya toplamaz, çökme günlükleri bile dahil.</item>
+        <item> </item>
+        <item> </item>
+        <item> </item>
+        <item>Filigran, videonun her karesine gömülür. Video ne kadar uzunsa, işlem o kadar uzun sürer.</item>
+        <item>Ayarlardan video kalitesini değiştirin: HD, SD veya FHD.</item>
+        <item>Önizleme alanına uzun basarak devre dışı bırakabilirsiniz.</item>
+        <item>Filigrana konum verisi eklemek için ayarlardan konumu etkinleştirin. Bu, hassas enlem ve boylam bilgisini ekler.</item>
+        <item>Evet, tercihler ve tüm ayarlar kaydedilir ve sorunsuzca uygulanır.</item>
+        <item>Bu özellik yakında geliyor.</item>
+        <item>Güncellemeler için resmi GitHub deposunu kontrol edin.</item>
+        <item> </item>
+    </string-array>
+    <string name="dialog_welcome_title">FadCam\'e Hoş Geldiniz!</string>
+    <string name="note_under_dev">Önemli: Bu uygulama şu anda geliştirme aşamasında. Yeni özellikler düzenli olarak ekleniyor.</string>
+    <string name="stay_updated_title">Güncel Kalın:</string>
+    <string name="button_readme_github">GitHub Deposu</string>
+    <string name="community_title">Topluluğumuza Katılın:</string>
+    <string name="discord_title">Discord Sunucusu</string>
+    <string name="thankyou_msg">FadCam\'i kullandığınız için teşekkür ederiz!</string>
+    <string name="settings_title">Ayarlar</string>
+    <string name="array_watermark_time_fadcam">FadCam ile Zaman</string>
+    <string name="array_watermark_timeonly">Zaman Damgası</string>
+    <string name="array_watermark_nomark">Filigran Yok</string>
+    <string name="toast_video_not_found">Hata: Video bulunamadı</string>
+    <string name="toast_video_saved">Video, İndirilenler\'deki FadCam klasörüne kaydedildi</string>
+    <string name="toast_video_save_fail">Video kaydedilemedi</string>
+    <string name="rename_video_title">Videoyu Yeniden Adlandır</string>
+    <string name="rename_video_hint">Yeni adı girin</string>
+    <string name="universal_cancel">İptal</string>
+    <string name="toast_rename_name_empty">Ad boş olamaz</string>
+    <string name="toast_rename_failed">Video yeniden adlandırılamadı</string>
+    <string name="toast_rename_success">Video başarıyla yeniden adlandırıldı</string>
+    <string name="toast_rename_bad_video">Geçersiz konum veya video listesi boş</string>
+    <string name="toast_rename_with_copy">%1$s olarak yeniden adlandırıldı (yinelenen ad)</string>
+    <string name="dialog_del_title">Kalıcı Olarak Sil?</string>
+    <string name="dialog_del_notice">Bu videoyu silmek istediğinizden emin misiniz?</string>
+    <string name="dialog_del_confirm">Sil</string>
+    <string name="dialog_multi_video_del_title">Videoları Yok Et?</string>
+    <string name="dialog_multi_video_del_note">Bu videoları tamamen yok etmek istediğinizden kesinlikle emin misiniz?</string>
+    <string name="dialog_multi_video_del_yes">Evet, Yok Et!</string>
+    <string name="dialog_multi_video_del_no">Hayır, Sakla!</string>
+    <string name="setting_language_title">Uygulama Dili</string>
+    <string name="note_language">Açılır menüden seçin.\n(Varsayılan: İngilizce)</string>
+    <string name="location_permission_title">Konum İzni</string>
+    <string name="location_permission_description">Bu uygulama, videolara konum verisi eklemek için konum iznine ihtiyaç duyar. Lütfen izni verin.</string>
+    <string name="up_to_date">Güncel</string>
+    <string name="up_to_date_description">Zaten en son sürümü kullanıyorsunuz.</string>
+    <string name="up_to_date_loading">Güncellemeler kontrol ediliyor…</string>
+    <string name="update_available_title">Güncelleme Mevcut</string>
+    <string name="update_available_message">Yeni bir sürüm (%1$s) mevcut. Güncellemek için lütfen F-Droid mağazasını veya GitHub depomuzu ziyaret edin.</string>
+    <string name="visit_fdroid">F-Droid\'i Ziyaret Et</string>
+    <string name="visit_github">GitHub\'u Ziyaret Et</string>
+    <string name="delete_all_videos_title">Tüm Videoları Sil</string>
+    <string name="delete_all_videos_description">Tüm videoları silmek istediğinizden emin misiniz?</string>
+    <string name="switched_front_camera">Ön kameraya geçildi</string>
+    <string name="switched_rear_camera">Arka kameraya geçildi</string>
+    <string name="notification_video_recording">Video kaydı</string>
+    <string name="notification_video_recording_progress_description">Kayıt devam ediyor</string>
+    <string name="notification_video_recording_paused_description">Kayıt duraklatıldı</string>
+    <string name="torch_options_title">Fener Seçenekleri</string>
+    <string name="torch_select_source">Fener Kaynağını Seçin:</string>
+    <string name="torch_back">Arka Fener</string>
+    <string name="torch_front">Ön Fener</string>
+    <string name="torch_apply">Uygula</string>
+    <string name="torch_cancel">İptal</string>
+    <string name="torch_recording_note">Kayıt sırasında fener değiştirilemez</string>
+    <string name="torch_both">Her İki Fener</string>
+    <string name="torch_shortcut_short_label">Fener</string>
+    <string name="torch_shortcut_long_label">Feneri Değiştir</string>
+    <string name="torch_shortcut_disabled">Fener değiştirme şu anda kullanılamıyor</string>
+    <!-- Torch Error Messages -->
+    <string-array name="torch_error_messages">
+        <item>Fener derleniyor... lütfen beklemeyin 🖥️</item>
+        <item>Kamera diyor ki: Bugün flaş yok 🚦</item>
+        <item>Fener.exe yanıt vermiyor 🔦</item>
+        <item>Gecikme düzeltildi... Geliştirici zihinsel bir kesme noktasına çarptı haha 🧠</item>
+        <item>Yama yakında geliyor™... Geliştirici hayatı hata ayıklıyor 🐛</item>
+    </string-array>
+    <string name="more_options">Daha Fazla Seçenek</string>
+    <string name="records_options_title">Kayıt Seçenekleri</string>
+    <string name="setting_theme_title">Uygulama Teması</string>
+    <string name="settings_option_theme">Tema Seç</string>
+    <string name="settings_theme_changed">Tema değiştirildi. Değişiklikler uygulanıyor...</string>
+    <string name="note_theme">Tercih ettiğiniz uygulama temasını seçin</string>
+    <!-- Below are the start and stop shortcut texts for the shortcuts that appears when we long press on app icon   -->
+    <string name="start_recording">Başlat</string>
+    <string name="stop_recording">Durdur</string>
+    <string name="warning_temp_file_detail">
+        <![CDATA[
+        <b>ÖNEMLİ NOT:</b><br/>
+        Bu, <b>işlenmemiş geçici bir dosya</b>. Video işleme (filigran ekleme gibi) başarısız olmuş veya kesintiye uğramış olabilir.<br/><br/>
+        <b>Önerilen Eylem:</b><br/>
+        <b>1. Yeniden Adlandır</b> bu dosyayı şimdi (menüyü kullanarak).<br/>
+        <b>2. Kaydet</b> galerinize (menüyü kullanarak).<br/><br/>
+        Bu, kaydınızı güvence altına alır. Galeri uygulamanızda doğru şekilde kaydedildiğini doğruladıktan sonra, isterseniz bu geçici dosyayı bu Kayıtlar listesinden güvenle <b>silebilirsiniz</b>.<br/><br/>
+        Kaydetmeden devam etmek, uygulama önbelleği beklenmedik şekilde temizlenirse bu dosyayı kaybetme riski taşır.
+        ]]>
+    </string>
+    <string name="recording_already_active">Kayıt zaten devam ediyor veya duraklatılmış.</string>
+
+    <string-array name="theme_options">
+        <item>Koyu Mod</item>
+        <item>AMOLED Siyah</item>
+    </string-array>
+
+    <string name="button_audio_settings">Ses Ayarları</string>
+    <string name="dialog_audio_settings_title">Ses Ayarları</string>
+    <string name="dialog_audio_bitrate_label">Ses Bit Hızı (bps)</string>
+    <string name="dialog_audio_sampling_rate_label">Örnekleme Hızı (Hz)</string>
+    <string name="dialog_audio_reset">Varsayılana Sıfırla</string>
+    <string name="dialog_audio_save">Kaydet</string>
+    <string name="dialog_audio_cancel">İptal</string>
+    <string name="dialog_audio_invalid_bitrate">Geçersiz bit hızı. 64000 ile 384000 arasında bir değer girin.</string>
+    <string name="dialog_audio_invalid_sampling_rate">Geçersiz örnekleme hızı. 44100 veya 48000 girin.</string>
+    <string name="dialog_audio_settings_summary">En iyi kalite için ses bit hızını ve örnekleme hızını yapılandırın. Varsayılan: 192000 bps, 48000 Hz, Stereo.</string>
+    <string name="dialog_audio_info_text">• Bit Hızı (bps), ses kalitesini ve dosya boyutunu kontrol eder. Daha yüksek değerler daha iyi kalite ancak daha büyük dosyalar anlamına gelir. 192000, çoğu kullanım için iyi bir varsayılandır.
+• Örnekleme Hızı (Hz), sesin saniyede kaç kez yakalandığını gösterir. 48000 Hz video için standarttır, 44100 Hz ses için yaygındır.
+        
+Önerilen: Çoğu kullanıcı için 192000 bps, 48000 Hz.</string>
+    <string name="setting_video_orientation_title">Video Yönü</string>
+    <string name="setting_video_orientation_summary">Videolarınız için yön seçin. Portre, sosyal medya için idealdir; Yatay, YouTube, sunumlar vb. için en iyisidir.</string>
+    <string name="video_orientation_portrait">Portre (varsayılan)</string>
+    <string name="video_orientation_landscape">Yatay</string>
+    <!-- Video Bitrate Settings -->
+    <string name="setting_video_bitrate_title">Video Bit Hızı</string>
+    <string name="button_video_bitrate_settings">Bit Hızını Ayarla</string>
+    <string name="bitrate_mode_default">Varsayılan</string>
+    <string name="bitrate_mode_custom">Özel</string>
+    <string name="bitrate_custom_label">Özel Bit Hızı:</string>
+    <string name="bitrate_custom_hint">örn. 16,000</string>
+    <string name="bitrate_reset_button">Sıfırla</string>
+    <string name="bitrate_helper_text">Bit hızı, video kalitesini ve dosya boyutunu kontrol eder. Daha yüksek = daha iyi kalite, ancak daha büyük dosyalar anlamına gelir. Çok yüksek veya çok düşük değerler kayıt hatalarına veya düşük kaliteye neden olabilir. Önerilen aralık, cihazınıza ve seçilen çözünürlüğe bağlıdır. Yukarıdaki varsayılan değer, mevcut ayarlarınıza dayanır.</string>
+    <string name="bitrate_info_default">Bu çözünürlük ve kare hızı için varsayılan bit hızı: %d Mbps</string>
+    <string name="bitrate_info_custom">Özel bit hızı: %d Mbps</string>
+    <string name="bitrate_info_warning_low">Uyarı: Bit hızı çok düşük. Video kalitesi kötü olabilir.</string>
+    <string name="bitrate_info_warning_high">Uyarı: Bit hızı çok yüksek. Kayıt başarısız olabilir veya cihaz aşırı ısınabilir.</string>
+    <string name="bitrate_info_ok">Bit hızı önerilen aralıkta.</string>
+    <string name="bitrate_invalid">Geçersiz bit hızı. Lütfen %1$d ile %2$d Mbps arasında bir değer girin.</string>
+    <string name="bitrate_save_success">Bit hızı başarıyla kaydedildi.</string>
+    <string name="bitrate_reset_success">Bit hızı varsayılana sıfırlandı.</string>
+    <string name="bitrate_current">Mevcut: %1$s Mbps</string>
+    <string name="bitrate_unit">Mbps</string>
+    <string name="bitrate_explanation">Bit hızı nedir?</string>
+    <string name="bitrate_explanation_text">Bit hızı, videonun saniyede kullandığı veri miktarıdır. Daha yüksek bit hızı daha iyi kalite ancak daha büyük dosyalar anlamına gelir. Çok yüksek veya çok düşük değerler sorunlara neden olabilir. Varsayılan değerler, profesyonel kamera standartlarına dayanır.</string>
+    <!-- App Icon Strings -->
+    <string name="setting_app_icon_title">Uygulama Simgesi</string>
+    <string name="setting_app_icon_desc">Uygulamanın başlatıcı simgesini ve adını değiştirin</string>
+    <string name="app_icon_dialog_title">Uygulama Simgesi Seçin</string>
+    <string name="app_icon_changed">Uygulama simgesi değiştirildi</string>
+    <string name="app_icon_preview">Uygulama simgesi önizlemesi</string>
+    <string name="app_icon_description">Uygulamanız için bir simge ve isim seçin. Bu, ana ekranınızda nasıl görüneceğini değiştirecektir.</string>
+    
+    <!-- Tab Lock Strings -->
+    <string name="setting_applock_title">Sekme Kilidi</string>
+    <string name="setting_applock_desc">Kayıtlar sekmesini PIN kilidi ile koruyun. \nGüvenliğiniz için, uygulama arka plana geçtiğinde veya kapatıldığında Kayıtlar sekmesi otomatik olarak kilitlenecektir. Geri döndüğünüzde tekrar kilit açmanız gerekecek</string>
+    <string name="setting_applock_configure">Yapılandır</string>
+    <string name="applock_dialog_title">Sekme Kilidi Seçenekleri</string>
+    <string name="applock_enable">Sekme Kilidini Etkinleştir</string>
+    <string name="applock_disable">Sekme Kilidini Devre Dışı Bırak</string>
+    <string name="applock_set_pin">PIN Belirle</string>
+    <string name="applock_change_pin">PIN Değiştir</string>
+    <string name="applock_remove_pin">PIN Kaldır</string>
+    <string name="applock_pin_created">PIN başarıyla oluşturuldu</string>
+    <string name="applock_pin_removed">PIN başarıyla kaldırıldı</string>
+    
+    <!-- App Lock Verification Messages -->
+    <string name="applock_verify_to_enable">Sekme Kilidini Etkinleştirmek için PIN\'i Doğrulayın</string>
+    <string name="applock_verify_to_disable">Sekme Kilidini Devre Dışı Bırakmak için PIN\'i Doğrulayın</string>
+    <string name="applock_verify_to_change">Mevcut PIN\'i Doğrulayın</string>
+    <string name="applock_verify_to_remove">Kaldırmak için PIN\'i Doğrulayın</string>
+    <string name="applock_verification_canceled">Doğrulama iptal edildi</string>
+    
+    <!-- Camera Settings -->
+    <string name="setting_back_lens_title">Arka Kamera Lensi</string>
+    <string name="setting_back_lens_note">Mevcutsa belirli bir lens seçin, örn. Geniş Açı Lensi\n(Varsayılan: Ana Lens(0))</string>
+    <string name="setting_back_lens_info_single">Yalnızca ana lens</string>
+    <string name="setting_back_lens_info_single_v2">Yalnızca ana arka kamera algılandı</string>
+    
+    <!-- Video Settings -->
+    <string name="setting_framerate_title">Video Kare Hızı</string>
+    <string name="note_framerate">Kare hızı seçin\n(Varsayılan: %1$d)</string>
+    <string name="setting_codec_title">Video Kodeği</string>
+    <string name="note_codec">Kodek seçin
+(Varsayılan: %1$s)
+İpucu: H.265 (HEVC) ile, aynı kalite için H.264\'ün yaklaşık yarısı kadar bitrate kullanabilirsiniz. Örnek: FHD için 16 Mbps yerine 8 Mbps kullanın.</string>
+
+
+
+    <!-- Video Splitting -->
+    <string name="video_split_size_summary_mb">Mevcut: %1$d MB</string>
+    <string name="video_split_size_summary_gb">Mevcut: %1$s GB</string>
+    <string name="video_splitting_title">Video Bölme Özelliğini Etkinleştir</string>
+    <string name="video_splitting_description">Kayıtları otomatik olarak daha küçük dosyalara böler (Varsayılan olarak devre dışı). Önerilen: Denge için 2 GB. 4 GB\'a kadar hazır ayarlar ve özel boyutlar mevcuttur. Bu, büyük kayıtları yönetmeye ve cihaz dosya boyutu sınırlamalarından kaçınmaya yardımcı olur.</string>
+    
+    <!-- Location Settings -->
+    <string name="setting_location_embed_title">Videolara Konum Ekle</string>
+    <string name="note_location_embed">GPS koordinatlarını video meta verilerine ekleyin (coğrafi etiketler). \nGPS\'in etkin olması gerekir \n(Varsayılan: Devre Dışı)</string>
+    <string name="note_location_embed_extra">Konum verilerini doğrudan video dosyalarına ekler, bu sayede galeri/harita uygulamaları videoların nerede çekildiğini gösterebilir.</string>
+    <string name="location_embedding_enabled">Konum gömme etkinleştirildi</string>
+    <string name="location_permission_granted_manual_toggle">İzin verildi! Artık ayarlarda konum özelliklerini etkinleştirebilirsiniz.</string>
+    <string name="allow_location_access">İzin Ver</string>
+    <string name="location_permission_message">Videolarınıza GPS koordinatları eklemek için konum izni gereklidir. Bu özelliği kullanmak için lütfen izin verin.</string>
+    
+    <!-- Audio Settings -->
+    <string name="setting_audio_title">Ses Kaydı</string>
+    <string name="note_audio">Videolar için ses kaydını etkinleştirin veya devre dışı bırakın.\n(Varsayılan: Etkin)</string>
+    <string name="setting_audio_input_source_title">Ses Giriş Kaynağı</string>
+    <string name="setting_audio_input_source_status_default">Şu anda kullanılan: Telefon Mikrofonu</string>
+    <string name="setting_audio_input_source_status_wired">Şu anda kullanılan: Kablolu Mikrofon</string>
+    <string name="setting_audio_input_source_status_nowired">Kablolu mikrofon algılanmadı</string>
+    <string name="audio_input_source_phone">Telefon Mikrofonu (Varsayılan)</string>
+    <string name="audio_input_source_wired">Kablolu Mikrofon (bağlıysa)</string>
+    <string name="audio_input_source_wired_not_available">Kablolu Mikrofon (algılanmadı)</string>
+    <string name="audio_input_source_note">Ses kaydı için hangi mikrofonun kullanılacağını seçin. Kablolu bir mikrofon bağlı değilse, otomatik olarak telefon mikrofonu kullanılacaktır.</string>
+    <string name="audio_input_source_wired_not_connected">Kablolu mikrofon algılanmadı. Telefon mikrofonu kullanılıyor.</string>
+    <string name="audio_input_source_headphones_no_mic">Kulaklık algılandı (mikrofon yok)</string>
+    <string name="choose">Seç</string>
+    
+    <!-- Debug Settings -->
+    <string name="setting_debug_title">Hata Ayıklama Günlüğü</string>
+    <string name="note_debug">Hata ayıklama günlüğü dosyası oluşturmayı etkinleştir \n(Varsayılan: Devre Dışı)</string>
+    <string name="note_debug_extra">Etkinleştirildiğinde, İndirilenler/FadCam klasöründe bir hata ayıklama günlüğü dosyası oluşturulur. Bu, uygulama sorunlarını teşhis etmeye yardımcı olabilir.</string>
+    
+    <!-- Onboarding Settings -->
+    <string name="setting_onboarding_title">Sonraki Başlatmada Karşılama Ekranını Göster</string>
+    <string name="note_onboarding">FadCam\'i bir sonraki açışınızda uygulama tanıtımını ve izin kılavuzunu görmek için etkinleştirin.</string>
+    
+    <!-- Auto Update Settings -->
+    <string name="setting_auto_update_check_title">Başlangıçta Otomatik Güncelleme Kontrolü</string>
+    <string name="note_auto_update_check">Etkinleştirilirse, FadCam uygulamayı her açtığınızda güncellemeleri kontrol eder. Başlangıçta otomatik güncelleme kontrollerini devre dışı bırakmak için kapatın.\n(Varsayılan: Açık)</string>
+    
+    <!-- Storage Location Settings -->
+    <string name="storage_location_title">Depolama Konumu</string>
+    <string name="storage_location_description">Kayıtların nereye kaydedileceğini seçin.</string>
+    <string name="storage_location_internal">Dahili Uygulama Depolama (Varsayılan, Özel)</string>
+    <string name="storage_location_custom">Özel Konum (SD Kart/Diğer, Galeride Görünür)</string>
+    <string name="storage_location_choose_folder">Klasör Seç</string>
+    <string name="storage_location_note">Not: Özel konumlar kullanmak, videoların diğer uygulamalar tarafından erişilebilir olmasını sağlar (örn., Galeri). Dahili depolama, videoları yalnızca FadCam\'e özel tutar.</string>
+    <string name="storage_icon_description">Depolama İkonu</string>
+    <string name="location_icon_description">Konum İkonu</string>
+    <string name="location_embedding_icon_description">Konum Gömme İkonu</string>
+    
+    <!-- Camera Messages -->
+    <string name="camera_resources_cooldown">Yeni bir kayıt başlatmadan önce lütfen bir süre bekleyin</string>
+    
+    <!-- Onboarding Strings -->
+    <string name="onboarding_swipe_instruction">Devam etmek için sağa kaydırın</string>
+    <string name="onboarding_select_language">Tercih ettiğiniz uygulama dilini seçin.</string>
+    <string name="onboarding_camera">Kamera</string>
+    <string name="onboarding_microphone">Mikrofon</string>
+    <string name="onboarding_storage">Depolama</string>
+    <string name="onboarding_or">VEYA</string>
+    <string name="onboarding_and">VE</string>
+    <string name="onboarding_open_settings">Ayarları Aç</string>
+    <string name="onboarding_intro_line1">Açık kaynak,</string>
+    <string name="onboarding_intro_line2">reklamsız,</string>
+    <string name="onboarding_intro_line3">ve reklamcılar için değil, sizin için oluşturuldu.</string>
+    <string name="language_change_later_note">Bunu daha sonra Ayarlar\'dan değiştirebilirsiniz.</string>
+    
+    <string name="permissions_required">İzinler Gerekli</string>
+    <string name="permissions_description">FadCam, video kaydetmek ve kaydetmek için kameranıza, mikrofonunuza ve depolamanıza erişim gerektirir.</string>
+    <string name="grant_permissions">İzinleri Ver</string>
+    <string name="permissions_note">Devam etmek için tüm izinleri vermeniz gerekir.</string>
+    <string name="permissions_granted">Tüm izinler verildi!</string>
+
+    <string name="open_settings">Ayarları Aç</string>
+
+    <string name="disable_battery_optimization">Pil Optimizasyonunu Devre Dışı Bırak</string>
+
+    <string name="onboarding_human_title">İnsan olduğunuzu doğrulayın</string>
+    <string name="onboarding_human_desc">Hmmmm... tamam. Bu kurallar pazarlık edilemez. Kabul edemiyorsanız, lütfen FadCam\'i hemen kaldırın.</string>
+    <string name="onboarding_human_checkbox1">FadCam\'i herhangi bir yasayı çiğnemek, birinin mahremiyetine saldırmak veya ürkütücü olmak için kullanmayacağım. Eğer hata yaparsam, geliştirici sorumlu değildir. (Bu benim sorumluluğum.)</string>
+    <string name="onboarding_human_checkbox2">FadCam\'i kullanmadan önce bile seviyorum. (İsteğe bağlı değil)</string>
+    <string name="onboarding_human_button">İçeri girmeme izin ver!</string>
+
+    <!-- Records Options and Empty State Strings -->
+    <string name="sort_by">Sıralama Kriteri</string>
+    <string name="sort_latest_first">En Yeniler Önce</string>
+    <string name="sort_oldest_first">En Eskiler Önce</string>
+    <string name="sort_smallest_first">En Küçük Dosyalar Önce</string>
+    <string name="sort_largest_first">En Büyük Dosyalar Önce</string>
+    <string name="no_videos_found">Video bulunamadı</string>
+    <string name="no_recordings_yet">Henüz Kayıt Yok</string>
+    
+    <!-- Remote Tab Strings -->
+    <string name="remote_access_title">Uzaktan Erişim/Kontrol</string>
+    <string name="remote_toast_coming_soon">Yakında! İnşallah</string>
+    <string name="remote_coming_soon">FadCam için uzaktan kontrol yakında geliyor.</string>
+    <string name="remote_feature_description">FadCam cihazlarını QR kodu kullanarak güvenli, yerel ağ uzaktan kontrolü için eşleştirin: kaydetmeyi başlat/durdur, önizleme, yakınlaştırma, kamera değiştirme ve daha fazlası—hepsi uçtan uca şifreleme ile.</string>
+
+    <!-- Fix Start: Add camera cooldown message -->
+    <!-- Fix End: Add camera cooldown message -->
+
+    <!-- Strings for TrashFragment -->
+    <string name="trash_auto_deleted_toast">%1$d eski öğe otomatik olarak silindi.</string>
+    <string name="trash_empty_toast_message">Silinecek öğe yok.</string>
+    <string name="trash_emptied_toast">Tüm öğeler silindi.</string>
+    <string name="trash_items_deleted_toast">%1$d öğe kalıcı olarak silindi.</string>
+    <string name="trash_error_deleting_items_toast">Öğeleri silerken hata oluştu.</string>
+    <string name="trash_dialog_empty_all_title">Tüm Öğeleri Sil?</string>
+    <string name="trash_button_empty_all_action">Tümünü Sil</string>
+
+    <!-- For TrashFragment Dialogs -->
+    <string name="dialog_permanently_delete_title">Kalıcı Olarak Sil?</string>
+    <string name="dialog_permanently_delete_message">Seçilen %1$d öğeyi kalıcı olarak silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.</string>
+    <string name="dialog_empty_all_trash_message">Tüm öğeleri kalıcı olarak silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.</string>
+
+    <!-- Universal button texts -->
+    <string name="universal_delete">Sil</string>
+
+    <!-- For TrashFragment - Restore Action -->
+    <string name="trash_no_items_selected_toast">Seçili öğe yok.</string>
+    <string name="trash_dialog_restore_title">Seçilenleri Geri Yükle?</string>
+    <string name="trash_dialog_restore_message">%1$d öğeyi Downloads/FadCam/ klasörüne geri yüklensin mi?</string>
+    <string name="trash_restore_success_toast">%1$d öğe geri yüklendi.</string>
+    <string name="trash_restore_fail_toast">Öğeleri geri yüklerken hata oluştu. Bazı dosyalar geri yüklenmemiş veya galeri güncellenememiş olabilir. Depolama izinlerini kontrol edin.</string>
+    <string name="trash_restore_cancelled_toast">Geri yükleme iptal edildi.</string>
+    <string name="trash_fragment_title_text">Son Silinenler</string>
+    <string name="universal_restore">Geri Yükle</string>
+    <string name="deleted_item_thumbnail_description">Silinen öğe küçük resmi</string>
+    <string name="trash_empty_icon_description">Çöp kutusu boş simgesi</string>
+    <string name="trash_empty_text">Çöp kutusu boş.</string>
+
+    <!-- Strings for Trash Auto-Delete Feature -->
+    <plurals name="trash_auto_delete_info_days">
+        <item quantity="one">Öğeler %1$d gün sonra otomatik olarak silinir.</item>
+        <item quantity="other">Öğeler %1$d gün sonra otomatik olarak silinir.</item>
+    </plurals>
+    <plurals name="trash_auto_delete_info_hours">
+        <item quantity="one">Öğeler %1$d saat sonra otomatik olarak silinir.</item>
+        <item quantity="other">Öğeler %1$d saat sonra otomatik olarak silinir.</item>
+    </plurals>
+    <string name="trash_auto_delete_info_manual">Çöp kutusundaki öğeler asla otomatik silinmez, videoları manuel olarak silin.</string>
+    <plurals name="trash_item_remaining_days">
+        <item quantity="one">%1$d gün kaldı</item>
+        <item quantity="other">%1$d gün kaldı</item>
+    </plurals>
+    <plurals name="trash_item_remaining_hours">
+        <item quantity="one">%1$d saat kaldı</item>
+        <item quantity="other">%1$d saat kaldı</item>
+    </plurals>
+    <string name="trash_item_remaining_soon">Çok yakında silinecek</string>
+    <string name="trash_menu_auto_delete_settings">Otomatik Silme Ayarları</string>
+    <string name="auto_delete_dialog_title">Otomatik Silme Süresini Ayarla</string>
+    <string name="auto_delete_1_hour">1 Saat Sonra</string>
+    <string name="auto_delete_5_hours">5 Saat Sonra</string>
+    <string name="auto_delete_10_hours">10 Saat Sonra</string>
+    <string name="auto_delete_1_day">1 Gün Sonra</string>
+    <string name="auto_delete_7_days">7 Gün Sonra</string>
+    <string name="auto_delete_30_days">30 Gün Sonra (Varsayılan)</string>
+    <string name="auto_delete_60_days">60 Gün Sonra</string>
+    <string name="auto_delete_90_days">90 Gün Sonra</string>
+    <string name="auto_delete_never">Asla (Manuel Silme)</string>
+    <string name="auto_delete_save_setting">Kaydet</string>
+    
+
+    <string name="trash_select_all">Tümünü Seç</string>
+
+    <!-- Notification Customization Strings -->
+    <string name="setting_notification_customization_title">Bildirim Özelleştirme</string>
+    <string name="setting_notification_customization_description">Kayıt bildiriminin görünümünü özelleştirin</string>
+    <string name="notification_preset_title">Bildirim Ön Ayarı</string>
+    <string name="notification_preset_description">Bildirimin nasıl görüneceğini seçin</string>
+    <string name="notification_preset_default">Varsayılan (Kayıt)</string>
+    <string name="notification_preset_system_update">Sistem Güncellemesi</string>
+    <string name="notification_preset_downloading">İndiriliyor</string>
+    <string name="notification_preset_syncing">Veri Senkronizasyonu</string>
+    <string name="notification_preset_custom">Özel Metin</string>
+    <string name="notification_hide_stop_button">Durdurma Düğmesini Gizle</string>
+    <string name="notification_hide_stop_button_description">Bildirimden durdurma düğmesini kaldır</string>
+    <string name="notification_custom_title">Özel Başlık</string>
+    <string name="notification_custom_text">Özel Metin</string>
+    <string name="notification_preview">Bildirim önizlemesi</string>
+    <string name="notification_preview_title">Önizleme</string>
+    <string name="notification_setup_title">Bildirim Ayarı</string>
+    <string name="notification_setup_description">Kayıt bildiriminin nasıl görüneceğini özelleştirin</string>
+    <string name="notification_setup_save">Kaydet</string>
+    <string name="notification_setup_cancel">İptal</string>
+    
+    <!-- Additional Notification Customization Strings -->
+    <string name="notification_channel_recording">%s Kaydı</string>
+    <string name="notification_channel_system_updates">Sistem Güncellemeleri</string>
+    <string name="notification_channel_downloads">İndirmeler</string>
+    <string name="notification_channel_data_sync">Veri Senkronizasyonu</string>
+    <string name="notification_channel_generic">Bildirim Servisi</string>
+    <string name="notification_channel_description">Servis bildirimleri</string>
+    
+    <string name="notification_text_system_update_progress">Güncelleme devam ediyor</string>
+    <string name="notification_text_system_update_paused">Güncelleme duraklatıldı</string>
+    <string name="notification_text_downloading_progress">İndirme devam ediyor</string>
+    <string name="notification_text_downloading_paused">İndirme duraklatıldı</string>
+    <string name="notification_text_syncing_progress">Senkronizasyon devam ediyor</string>
+    <string name="notification_text_syncing_paused">Senkronizasyon duraklatıldı</string>
+    <string name="notification_text_custom_default">İşlem çalışıyor</string>
+    <string name="notification_title_system_update">Sistem Güncellemesi</string>
+    <string name="notification_title_downloading">İndiriliyor</string>
+    <string name="notification_title_syncing">Veri Senkronizasyonu</string>
+    <string name="notification_title_custom_default">Bildirim</string>
+    <string name="notification_settings_saved">Bildirim ayarları kaydedildi</string>
+    
+    <string name="video_menu_upload_youtube">YouTube\'a yükle</string>
+    <string name="video_menu_upload_drive">Google Drive\'a yükle</string>
+    <string name="toast_no_youtube_app">YouTube uygulaması bulunamadı</string>
+    <string name="toast_no_drive_app">Google Drive uygulaması bulunamadı</string>
+
+    <string name="dialog_audio_noise_suppression_label">Gürültü Bastırma</string>
+    <string name="fix_video_menu_title">Videoyu Düzelt (Oynatmayı Onar)</string>
+    <string name="fix_video_repairing">Düzeltiliyor… Birkaç saniye sürebilir.</string>
+    <string name="fix_video_success">Video düzeltildi! Şu adla kaydedildi: %1$s</string>
+    <string name="fix_video_fail">Düzeltme başarısız oldu. Detaylar için loglara bakın.</string>
+    <string name="fix_video_invalid">Geçersiz video dosyası.</string>
+    <string name="fix_video_file_not_exist">Dosya mevcut değil.</string>
+    <string name="fix_video_fixed_exists">FIXED_ dosyası zaten mevcut.</string>
+    <string name="fix_video_internal_only">Düzeltme yalnızca dahili veya erişilebilir dosyalar için desteklenir.</string>
+    <string name="fix_video_saf_copy_fail">Düzeltme için SAF videosu kopyalanamadı.</string>
+    <string name="fix_video_saf_write_fail">Düzeltilen dosya SAF klasörüne yazılamadı. Uygulama depolamasına kaydedildi.</string>
+    <string name="fix_video_saf_success">Video düzeltildi! Şu adla kaydedildi: %1$s.</string>
+    <string name="fix_video_saf_export">Gerekirse, düzeltilen dosyayı uygulama depolamasından dışa aktarabilir veya paylaşabilirsiniz.</string>
+
+    <string name="full_changelog_info">Tam değişiklik günlüğü için Ana Sayfa sekmesine gidin, hamburger menüsünü açın ve «Yenilikler»i seçin.</string>
+</resources>
