@@ -38,11 +38,19 @@
 
 # ✨ New Features  
 
-## FadCam Pro - Limited Time Free Offer!
-- **FadCam Pro** is now available for free until December 23, 2025 only. Get customized builds with custom notification icons that actually display in your notification bar. [Learn more on Patreon](https://www.patreon.com/posts/fadcam-pro-free-145013262)
-
 ## This What's New Page
 - As a user, I dislike external links for every little thing in the app, so here is the new in-app **What's New** page to showcase new features after updates.
+
+## 🧰 Quick Tools - Redesigned
+- Photo, trim, schedule, camera-option, live-stream and hardware-shortcut screens now use the same card layout as the rest of the app.
+- They follow the colour theme you picked in settings instead of a fixed default.
+- Labels are proper app strings, so the interface is one language at a time rather than mixed text.
+
+## 🎙️ FadMic - Microphone Recording
+- Switch to the **FadMic** mode on the home header to record audio only. Files are saved as `.m4a` in `Music/QuickVideoRecorder`.
+- Pick bitrate, audio source and mono/stereo; pause and resume mid-recording, or discard it.
+- Recording keeps running with a visible notification when you leave the app or lock the screen, with pause/save/discard actions.
+- The list below the recorder plays back, renames and deletes your recordings.
 
 ## 📸 FadRec - Screen Recorder & Annotation
 - Record your screen using the **FadRec** tab. Videos are saved in the `Records` tab with the `FadRec_` prefix.

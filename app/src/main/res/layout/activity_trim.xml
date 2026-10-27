@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/QuickScreen">
+
+    <LinearLayout
+        android:id="@+id/trim_header"
+        style="@style/QuickHeader">
+
+        <ImageView
+            android:id="@+id/btnBack"
+            style="@style/QuickHeaderAction"
+            android:src="@drawable/ic_arrow_back"
+            android:contentDescription="@string/quick_back" />
+
+        <TextView
+            style="@style/QuickHeaderTitle"
+            android:text="@string/quick_trim_title" />
+
+    </LinearLayout>
+
+    <ScrollView style="@style/QuickScroll">
+
+        <LinearLayout style="@style/QuickBody">
+
+            <com.google.android.material.card.MaterialCardView style="@style/QuickCard">
+
+                <LinearLayout style="@style/QuickCardBody">
+
+                    <TextView
+                        style="@style/QuickSectionNote"
+                        android:layout_marginTop="0dp"
+                        android:text="@string/quick_trim_desc" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnChoose"
+                        style="@style/QuickButtonTonal"
+                        app:icon="@drawable/ic_video_placeholder"
+                        android:text="@string/quick_action_choose" />
+
+                    <TextView
+                        android:id="@+id/tvSource"
+                        style="@style/QuickStatus"
+                        android:maxLines="1"
+                        android:ellipsize="middle" />
+
+                    <VideoView
+                        android:id="@+id/trimPreview"
+                        android:layout_width="match_parent"
+                        android:layout_height="200dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@android:color/black" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView style="@style/QuickCard">
+
+                <LinearLayout style="@style/QuickCardBody">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/QuickField"
+                        android:layout_marginTop="0dp"
+                        android:hint="@string/quick_label_start">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etStart"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="numberDecimal" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/QuickField"
+                        android:hint="@string/quick_label_end">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etEnd"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="numberDecimal" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/swLossless"
+                        style="@style/QuickSwitch"
+                        android:text="@string/quick_trim_lossless" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnExport"
+                        style="@style/QuickButton"
+                        app:icon="@drawable/ic_save"
+                        android:text="@string/quick_action_export" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnCancelExport"
+                        style="@style/QuickButtonText"
+                        app:icon="@drawable/ic_close"
+                        android:text="@string/quick_action_cancel_export" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <LinearLayout
+        android:id="@+id/footer_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="8dp">
+
+        <TextView
+            android:id="@+id/tvTrimStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="12sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:gravity="center"
+            android:text="@string/quick_footer_trim_note"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="11sp" />
+
+    </LinearLayout>
+
+</LinearLayout>

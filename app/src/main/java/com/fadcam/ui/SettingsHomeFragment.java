@@ -28,6 +28,9 @@ public class SettingsHomeFragment extends Fragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View root = inflater.inflate(R.layout.fragment_settings_home, container, false);
+        View quickTools = root.findViewById(R.id.quick_tools_button);
+        if (quickTools != null) quickTools.setOnClickListener(v -> startActivity(
+                new Intent(requireContext(), com.fadcam.quick.QuickToolsActivity.class)));
     // Removed redundant Location & Privacy group (location embedding moved into Video settings)
     int[] ids = new int[]{
         R.id.group_appearance,

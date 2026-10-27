@@ -73,7 +73,6 @@ public class OnboardingActivity extends AppIntro {
         addSlide(AppIntroCustomLayoutFragment.newInstance(R.layout.onboarding_intro_slide));
         addSlide(AppIntroCustomLayoutFragment.newInstance(R.layout.onboarding_language_slide));
         addSlide(new OnboardingPermissionsFragment());
-        addSlide(new OnboardingHumanFragment());
 
         // Hide only the Done button while keeping navigation buttons
         setSkipButtonEnabled(false); // No skip button needed
@@ -152,26 +151,8 @@ public class OnboardingActivity extends AppIntro {
         backButton = findViewById(com.github.appintro.R.id.back);
         nextButton = findViewById(com.github.appintro.R.id.next);
 
-        // Completely remove the Done button
-        View doneButton = findViewById(com.github.appintro.R.id.done);
-        if (doneButton != null) {
-            // First make it invisible
-            doneButton.setVisibility(View.GONE);
-
-            // Zero out its dimensions
-            ViewGroup.LayoutParams params = doneButton.getLayoutParams();
-            if (params != null) {
-                params.width = 0;
-                params.height = 0;
-                doneButton.setLayoutParams(params);
-            }
-
-            // Also try to remove it from its parent
-            ViewGroup parent = (ViewGroup) doneButton.getParent();
-            if (parent != null) {
-                parent.removeView(doneButton);
-            }
-        }
+        // The permissions slide is the last one, so AppIntro's Done button leaves onboarding.
+        setDoneText(R.string.onboarding_done);
 
         // Update navigation buttons initially
         updateNavigationButtons(0);
@@ -623,9 +604,7 @@ public class OnboardingActivity extends AppIntro {
                 updateAllTextViewsAggressively(fragmentView);
 
                 // Type-specific refresh for our custom fragments
-                if (currentFragment instanceof OnboardingHumanFragment) {
-                    ((OnboardingHumanFragment) currentFragment).refreshLanguage();
-                } else if (currentFragment instanceof OnboardingPermissionsFragment) {
+                if (currentFragment instanceof OnboardingPermissionsFragment) {
                     ((OnboardingPermissionsFragment) currentFragment).refreshLanguage();
                 }
 
@@ -716,9 +695,7 @@ public class OnboardingActivity extends AppIntro {
                                 .getItem(i);
 
                         // Handle different fragment types
-                        if (fragment instanceof OnboardingHumanFragment) {
-                            ((OnboardingHumanFragment) fragment).refreshLanguage();
-                        } else if (fragment instanceof OnboardingPermissionsFragment) {
+                        if (fragment instanceof OnboardingPermissionsFragment) {
                             // Find and update all text views within this fragment
                             ((OnboardingPermissionsFragment) fragment).refreshLanguage();
                         } else if (fragment instanceof AppIntroCustomLayoutFragment) {
@@ -759,9 +736,7 @@ public class OnboardingActivity extends AppIntro {
                 .getItem(position);
 
         // Refresh the fragment based on its type
-        if (currentFragment instanceof OnboardingHumanFragment) {
-            ((OnboardingHumanFragment) currentFragment).refreshLanguage();
-        } else if (currentFragment instanceof OnboardingPermissionsFragment) {
+        if (currentFragment instanceof OnboardingPermissionsFragment) {
             ((OnboardingPermissionsFragment) currentFragment).refreshLanguage();
         } else if (currentFragment instanceof AppIntroCustomLayoutFragment) {
             // Force refresh all TextViews in custom layout fragments

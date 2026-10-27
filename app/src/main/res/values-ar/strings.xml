@@ -348,11 +348,6 @@
 
     <string name="disable_battery_optimization">تعطيل تحسين البطارية</string>
 
-    <string name="onboarding_human_title">تحقق إذا كنت إنسانًا</string>
-    <string name="onboarding_human_desc">هممم... حسنًا. هذه القواعد غير قابلة للتفاوض. إذا لم تتمكن من الموافقة، يرجى إلغاء تثبيت FadCam الآن.</string>
-    <string name="onboarding_human_checkbox1">لن أستخدم FadCam لخرق أي قوانين، أو انتهاك خصوصية أي شخص، أو أكون مزعجًا. المطور غير مسؤول إذا أخطأت. (هذا على عاتقي.)</string>
-    <string name="onboarding_human_checkbox2">أنا بالفعل أحب FadCam قبل حتى استخدامه. (غير اختياري)</string>
-    <string name="onboarding_human_button">دعني أدخل!</string>
 
     <!-- Records Options and Empty State Strings -->
     <string name="sort_by">ترتيب حسب</string>

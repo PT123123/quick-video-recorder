@@ -995,6 +995,7 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecordsAdapter.RecordVi
         items.add(OptionItem.withLigature("action_rename", ctx.getString(R.string.video_menu_rename),
                 "drive_file_rename_outline"));
         items.add(OptionItem.withLigature("action_info", ctx.getString(R.string.video_menu_info), "info"));
+        items.add(OptionItem.withLigature("action_quick_trim", "Trim video / 裁剪视频", "content_cut"));
         items.add(OptionItem.withLigature("action_upload_youtube", ctx.getString(R.string.video_menu_upload_youtube),
                 "play_circle"));
         items.add(OptionItem.withLigature("action_upload_drive", ctx.getString(R.string.video_menu_upload_drive),
@@ -1021,6 +1022,9 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecordsAdapter.RecordVi
             if (id == null)
                 return;
             switch (id) {
+                case "action_quick_trim":
+                    ctx.startActivity(new Intent(ctx, com.fadcam.quick.TrimActivity.class).setData(videoItem.uri));
+                    break;
                 case "action_edit_faditorx":
                     Toast.makeText(ctx, R.string.remote_toast_coming_soon, Toast.LENGTH_SHORT).show();
                     break;
@@ -1169,6 +1173,7 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecordsAdapter.RecordVi
                 ? new PopupMenu(context, holder.menuButtonContainer, 0, 0, popupMenuStyle)
                 : new PopupMenu(context, holder.menuButtonContainer);
         popup.getMenuInflater().inflate(R.menu.video_item_menu, popup.getMenu());
+        popup.getMenu().add(0, R.id.action_quick_trim, 0, "Trim video / 裁剪视频");
 
         // Set text color for all menu items
         int colorMenuText;
@@ -1199,6 +1204,10 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecordsAdapter.RecordVi
         // Handle all menu actions
         popup.setOnMenuItemClickListener(item -> {
             int id = item.getItemId();
+            if (id == R.id.action_quick_trim) {
+                context.startActivity(new Intent(context, com.fadcam.quick.TrimActivity.class).setData(videoItem.uri));
+                return true;
+            }
             if (id == R.id.action_edit_faditorx) {
                 Toast.makeText(context, R.string.remote_toast_coming_soon, Toast.LENGTH_SHORT).show();
                 return true;

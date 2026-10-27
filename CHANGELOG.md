@@ -15,7 +15,7 @@ FORMAT GUIDELINES:
 
 # ✨ New Features  
 
-- **FadCam Pro**: Free until December 23, 2025 only. Get customized builds with custom notification icons.
+- **FadMic**: Microphone-only recording to `.m4a` with a foreground service, pause/resume, level meter, and its own library with playback, rename and delete.
 - **FadRec**: New screen recorder with annotation tools (pen, eraser, text, shapes) and layer management.
 - **FadCam Remote**: Stream your camera live over local network with remote control and real-time monitoring.
 - **Custom Watermark**: Add personalized text to your videos (license plate, location, etc.).
@@ -27,5 +27,6 @@ FORMAT GUIDELINES:
 - 45-50% CPU reduction, 28-33% better battery life during recording.
 - Smart debug logging—pauses during recording, active for troubleshooting.
 - Improved UI and reordered settings for faster access.  
+- **Quick tools UI**: the photo, trim, schedule, camera-option, live-stream and hardware-shortcut screens now share the app's card layout and follow the selected colour theme; their labels moved into string resources instead of bilingual text hardcoded in Java.
 
 

@@ -21,7 +21,6 @@ import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
 import com.fadcam.R;
-import com.github.appintro.SlidePolicy;
 import com.google.android.material.button.MaterialButton;
 
 import java.util.ArrayList;
@@ -30,7 +29,7 @@ import java.util.List;
 /**
  * OnboardingPermissionsFragment handles permission requests and enforces policy for AppIntro.
  */
-public class OnboardingPermissionsFragment extends Fragment implements SlidePolicy {
+public class OnboardingPermissionsFragment extends Fragment {
     private static final int PERMISSIONS_REQUEST_CODE = 101;
     private boolean permissionsGranted = false;
     private MaterialButton grantButton;
@@ -192,20 +191,6 @@ public class OnboardingPermissionsFragment extends Fragment implements SlidePoli
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         if (requestCode == PERMISSIONS_REQUEST_CODE) {
             checkPermissionsAndUpdateUI();
-        }
-    }
-
-    @Override
-    public boolean isPolicyRespected() {
-        // Only allow Done if all permissions are granted
-        return permissionsGranted;
-    }
-
-    @Override
-    public void onUserIllegallyRequestedNextPage() {
-        showPermissionStatus(R.string.permissions_note, false);
-        if (grantButton != null) {
-            grantButton.performClick();
         }
     }
 

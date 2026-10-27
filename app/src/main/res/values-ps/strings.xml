@@ -360,11 +360,6 @@ Tawsiya shwee: 192000 bps, 48000 Hz da aksar karwonko lapara.</string>
 
     <string name="disable_battery_optimization">د بیټرۍ آپټیمایزيشن غیر فعاله کړئ</string>
 
-    <string name="onboarding_human_title">تصدیق کړئ که تاسو انسان یاست</string>
-    <string name="onboarding_human_desc">هممم... سمه ده. دا قواعد غیر قابل مذاکره دي. که تاسو نشئ منلی، مهرباني وکړئ FadCam همدا اوس له منځه یوسئ.</string>
-    <string name="onboarding_human_checkbox1">زه به FadCam د کوم قانون ماتولو، د چا محرمیت ته تېری کولو، یا د عجیبه کارونو لپاره نه کاروم. که چېرې زه غلطي وکړم، د پروګرام جوړوونکی مسؤل نه دی. (دا زما مسؤلیت دی).</string>
-    <string name="onboarding_human_checkbox2">زه لا له کارولو مخکې له FadCam سره مینه لرم. (اختیاري نه دی)</string>
-    <string name="onboarding_human_button">اجازه راکړئ ننوځم!</string>
 
     <!-- Records Options and Empty State Strings -->
     <string name="sort_by">Tartib ka</string>

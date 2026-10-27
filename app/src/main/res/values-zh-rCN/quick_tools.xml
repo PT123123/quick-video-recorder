@@ -1,0 +1,171 @@
+<resources>
+    <!-- Shared -->
+    <string name="quick_tools_title">快速录像工具</string>
+    <string name="quick_photo_title">拍照</string>
+    <string name="quick_trim_title">裁剪视频</string>
+    <string name="quick_stream_title">直播推流</string>
+    <string name="quick_schedule_start_title">预约录像</string>
+    <string name="quick_hardware_title">录像控制</string>
+    <string name="quick_back">返回</string>
+    <string name="quick_close">关闭</string>
+    <string name="quick_action_open">打开</string>
+    <string name="quick_action_configure">设置</string>
+    <string name="quick_action_save">保存</string>
+    <string name="quick_unavailable">不支持</string>
+
+    <!-- Tools page: entries -->
+    <string name="quick_tools_camera_locked">请先停止录像，再使用相机工具</string>
+    <string name="quick_tools_photo_desc">独立拍照，保存为 JPEG</string>
+    <string name="quick_tools_trim_desc">导出新 MP4，保留原片</string>
+    <string name="quick_tools_stream_desc">下次录像同时推送 RTMP</string>
+
+    <!-- Tools page: scheduled recording -->
+    <string name="quick_schedule_title">预约录像</string>
+    <string name="quick_schedule_desc">一次只保留一条预约，可设为每天重复；时长从录像开始时计起。</string>
+    <string name="quick_label_date">时间</string>
+    <string name="quick_label_camera">摄像头</string>
+    <string name="quick_camera_back">后置</string>
+    <string name="quick_camera_front">前置</string>
+    <string name="quick_hint_duration">录像时长（秒）</string>
+    <string name="quick_schedule_daily">每天重复</string>
+    <string name="quick_action_alarms">允许精确闹钟</string>
+    <string name="quick_action_save_schedule">保存预约</string>
+    <string name="quick_action_arm">开启待机</string>
+    <string name="quick_action_cancel_schedule">取消预约</string>
+    <string name="quick_schedule_standby_desc">待机会在 App 打开期间保持一个可见的相机服务，请保留它的系统通知，并从通知里的停止操作退出。未待机时到点点击通知开始。重启或强行停止后需要重新待机。</string>
+    <string name="quick_schedule_off">未设置预约</string>
+    <string name="quick_schedule_granted">权限已通过，请再次保存预约</string>
+    <string name="quick_alarms_allowed">已允许精确闹钟</string>
+    <string name="quick_duration_range">时长应为 1–86400 秒</string>
+    <string name="quick_future_time">请选择未来的时间</string>
+    <string name="quick_grant_then_save">请先授权，然后再次保存预约</string>
+    <string name="quick_standby_state">待机</string>
+    <string name="quick_standby_on">已开启</string>
+    <string name="quick_standby_off">未开启</string>
+
+    <!-- Tools page: volume keys -->
+    <string name="quick_volume_title">音量键录像控制</string>
+    <string name="quick_volume_description">可选的音量键录像或拍照快捷操作。只有选定快捷操作时才接管音量键，不读取屏幕内容。</string>
+    <string name="quick_volume_normal">正常音量</string>
+    <string name="quick_volume_record">开始/停止录像</string>
+    <string name="quick_volume_photo">拍照</string>
+    <string name="quick_action_accessibility">打开无障碍设置</string>
+    <string name="quick_volume_action_label">操作</string>
+
+    <!-- Tools page: camera options -->
+    <string-array name="quick_wb_labels">
+        <item>@string/quick_wb_auto</item>
+        <item>@string/quick_wb_incandescent</item>
+        <item>@string/quick_wb_fluorescent</item>
+        <item>@string/quick_wb_warm_fluorescent</item>
+        <item>@string/quick_wb_daylight</item>
+        <item>@string/quick_wb_cloudy</item>
+        <item>@string/quick_wb_twilight</item>
+        <item>@string/quick_wb_shade</item>
+    </string-array>
+
+    <string-array name="quick_effect_labels">
+        <item>@string/quick_effect_none</item>
+        <item>@string/quick_effect_mono</item>
+        <item>@string/quick_effect_negative</item>
+        <item>@string/quick_effect_solarize</item>
+        <item>@string/quick_effect_sepia</item>
+        <item>@string/quick_effect_posterize</item>
+        <item>@string/quick_effect_whiteboard</item>
+        <item>@string/quick_effect_blackboard</item>
+        <item>@string/quick_effect_aqua</item>
+    </string-array>
+
+    <string name="quick_camera_section_title">相机选项</string>
+    <string name="quick_camera_section_desc">下次录像或拍照生效，仅列出当前镜头支持的选项；高于 60fps 时禁用夜景模式。</string>
+    <string name="quick_lens_back">后置镜头</string>
+    <string name="quick_lens_front">前置镜头</string>
+    <string name="quick_wb_title">白平衡</string>
+    <string name="quick_effect_title">色彩效果</string>
+    <string name="quick_wb_auto">自动</string>
+    <string name="quick_wb_incandescent">白炽灯</string>
+    <string name="quick_wb_fluorescent">荧光灯</string>
+    <string name="quick_wb_warm_fluorescent">暖荧光灯</string>
+    <string name="quick_wb_daylight">日光</string>
+    <string name="quick_wb_cloudy">阴天</string>
+    <string name="quick_wb_twilight">暮光</string>
+    <string name="quick_wb_shade">阴影</string>
+    <string name="quick_effect_none">无</string>
+    <string name="quick_effect_mono">黑白</string>
+    <string name="quick_effect_negative">负片</string>
+    <string name="quick_effect_solarize">曝光</string>
+    <string name="quick_effect_sepia">棕褐</string>
+    <string name="quick_effect_posterize">色调分离</string>
+    <string name="quick_effect_whiteboard">白板</string>
+    <string name="quick_effect_blackboard">黑板</string>
+    <string name="quick_effect_aqua">水蓝</string>
+    <string name="quick_night_scene">夜景模式</string>
+    <string name="quick_night_scene_unavailable">此镜头不支持夜景模式</string>
+    <string name="quick_camera_caps_failed">无法读取摄像头能力</string>
+
+    <!-- Photo page -->
+    <string name="quick_photo_shutter">快门</string>
+    <string name="quick_photo_permission">需要相机权限</string>
+    <string name="quick_photo_internal_failed">操作出现异常</string>
+    <string name="quick_photo_switch">切换镜头</string>
+    <string name="quick_photo_saving">处理中…</string>
+    <string name="quick_photo_saved">照片已保存</string>
+    <string name="quick_photo_failed">拍照失败</string>
+    <string name="quick_photo_disconnected">相机已断开</string>
+    <string name="quick_photo_error">相机错误</string>
+    <string name="quick_photo_preview_failed">预览不可用</string>
+    <string name="quick_photo_no_camera">没有可用的摄像头</string>
+    <string name="quick_photo_hint">音量键也可以拍照</string>
+    <string name="quick_schedule_channel">预约录像</string>
+    <string name="quick_schedule_due">预约录像已到时间，点击开始</string>
+    <string name="quick_standby">预约录像待机中</string>
+    <string name="quick_standby_waiting">等待预约录像</string>
+    <string name="quick_standby_stop">退出待机</string>
+    <string name="quick_schedule_start_failed">预约启动失败，请打开 App</string>
+
+    <!-- Trim page -->
+    <string name="quick_trim_desc">导出新的 MP4，原视频不会被修改。</string>
+    <string name="quick_action_choose">选择视频</string>
+    <string name="quick_action_export">导出片段</string>
+    <string name="quick_action_cancel_export">取消导出</string>
+    <string name="quick_label_start">开始（秒）</string>
+    <string name="quick_label_end">结束（秒）</string>
+    <string name="quick_trim_lossless">快速无损模式，起点会提前到关键帧</string>
+    <string name="quick_trim_ready">就绪</string>
+    <string name="quick_trim_invalid">请选择视频并填写有效的起止时间</string>
+    <string name="quick_video_selected">已选择视频</string>
+    <string name="quick_trim_preview_failed">无法预览，可尝试导出</string>
+    <string name="quick_footer_trim_note">片段保存在 Movies/QuickVideoRecorder</string>
+    <string name="quick_action_cancel">取消</string>
+    <string name="quick_trim_channel">视频导出</string>
+    <string name="quick_trim_notification_title">正在导出片段</string>
+    <string name="quick_trim_cancelled">已取消</string>
+    <string name="quick_trim_preparing">正在准备视频</string>
+    <string name="quick_trim_exporting">正在导出</string>
+    <string name="quick_trim_precise">正在精确导出</string>
+    <string name="quick_trim_failed">导出失败</string>
+    <string name="quick_trim_unsupported">不支持或已损坏的视频</string>
+    <string name="quick_trim_precise_failed">精确导出失败，可改用无损模式</string>
+    <string name="quick_trim_precise_cannot_start">无法开始精确导出</string>
+    <string name="quick_trim_invalid_range">起止时间超出视频时长</string>
+    <string name="quick_trim_saved">已保存</string>
+    <string name="quick_trim_save_failed">保存片段失败</string>
+
+    <!-- Live stream page -->
+    <string name="quick_stream_desc">开启后，下次摄像头录像会同时推送到 RTMP/RTMPS 接入地址。沿用录像的 H.264/AAC 编码，不做二次转码，输出 FLV。默认关闭，推流密钥保存在应用私有设置中。</string>
+    <string name="quick_stream_url_hint">rtmps://server/app/stream-key</string>
+    <string name="quick_stream_enable">下次录像启用推流</string>
+    <string name="quick_stream_bad_url">请输入 RTMP 或 RTMPS 地址</string>
+    <string name="quick_stream_saved">已保存，下次录像生效</string>
+    <string name="quick_stream_active">推流运行中</string>
+    <string name="quick_stream_idle">推流空闲</string>
+
+    <!-- Scheduled start page -->
+    <string name="quick_schedule_start_desc">使用预约里保存的摄像头和时长。</string>
+    <string name="quick_action_start_recording">开始录像</string>
+
+    <!-- Hardware shortcut page -->
+    <string name="quick_hardware_working">正在启动相机…</string>
+    <string name="quick_hardware_need_permissions">请先在 App 中授予相机与麦克风权限</string>
+    <string name="quick_hardware_camera_failed">无法启动摄像头</string>
+</resources>

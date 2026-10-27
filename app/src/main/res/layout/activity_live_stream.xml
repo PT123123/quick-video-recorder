@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/screenRoot"
+    style="@style/QuickScreen">
+
+    <LinearLayout style="@style/QuickHeader">
+
+        <ImageView
+            android:id="@+id/btnBack"
+            style="@style/QuickHeaderAction"
+            android:src="@drawable/ic_arrow_back"
+            android:contentDescription="@string/quick_back" />
+
+        <TextView
+            style="@style/QuickHeaderTitle"
+            android:text="@string/quick_stream_title" />
+
+    </LinearLayout>
+
+    <ScrollView style="@style/QuickScroll">
+
+        <LinearLayout style="@style/QuickBody">
+
+            <com.google.android.material.card.MaterialCardView style="@style/QuickCard">
+
+                <LinearLayout style="@style/QuickCardBody">
+
+                    <TextView
+                        style="@style/QuickSectionNote"
+                        android:layout_marginTop="0dp"
+                        android:text="@string/quick_stream_desc" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/QuickField"
+                        android:hint="@string/quick_stream_url_hint">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etDestination"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="textUri"
+                            android:maxLines="1" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/swEnabled"
+                        style="@style/QuickSwitch"
+                        android:text="@string/quick_stream_enable" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSave"
+                        style="@style/QuickButton"
+                        app:icon="@drawable/ic_save"
+                        android:text="@string/quick_action_save" />
+
+                    <TextView
+                        android:id="@+id/tvRelayState"
+                        style="@style/QuickStatus" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</LinearLayout>

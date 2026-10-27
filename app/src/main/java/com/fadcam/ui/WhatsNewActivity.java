@@ -5,12 +5,10 @@ import android.content.Intent;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Bundle;
-import android.os.CountDownTimer;
 import android.util.Log;
 import android.view.View;
 import android.widget.ImageButton;
 import android.widget.ProgressBar;
-import android.widget.TextView;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.webkit.WebSettings;
@@ -30,13 +28,10 @@ import com.google.android.material.button.MaterialButton;
  */
 public class WhatsNewActivity extends AppCompatActivity {
     private static final String TAG = "WhatsNewActivity";
-    private static final long COUNTDOWN_DURATION = 5000; // 5 seconds in milliseconds
-    
+
     private WebView changelogWebView;
-    private TextView countdownText;
     private MaterialButton btnGotIt;
     private ImageButton btnClose;
-    private CountDownTimer countdownTimer;
     private View shimmerContainer;
     private ProgressBar scrollProgressBar;
 
@@ -52,7 +47,6 @@ public class WhatsNewActivity extends AppCompatActivity {
         // Initialize views
         changelogWebView = findViewById(R.id.changelogWebView);
         btnClose = findViewById(R.id.btnCloseWhatsNew);
-        countdownText = findViewById(R.id.countdownText);
         btnGotIt = findViewById(R.id.btnGotIt);
         shimmerContainer = findViewById(R.id.shimmerContainer);
         scrollProgressBar = findViewById(R.id.scrollProgressBar);
@@ -109,9 +103,10 @@ public class WhatsNewActivity extends AppCompatActivity {
             });
         }
 
-        // Start countdown timer for "Got It" button
-        startCountdownTimer();
-        
+        if (btnGotIt != null) {
+            btnGotIt.setOnClickListener(v -> navigateToHome());
+        }
+
         // Start shimmer pulse animation
         startShimmerAnimation();
     }
@@ -213,37 +208,6 @@ public class WhatsNewActivity extends AppCompatActivity {
     }
 
     /**
-     * Start countdown timer for button enabling
-     */
-    private void startCountdownTimer() {
-        countdownTimer = new CountDownTimer(COUNTDOWN_DURATION, 1000) {
-            @Override
-            public void onTick(long millisUntilFinished) {
-                long secondsLeft = (millisUntilFinished + 999) / 1000;
-                if (countdownText != null) {
-                    countdownText.setText("Ready in " + secondsLeft + " second" + (secondsLeft == 1 ? "" : "s") + "...");
-                }
-            }
-
-            @Override
-            public void onFinish() {
-                // Enable button and update UI when countdown finishes
-                if (btnGotIt != null) {
-                    btnGotIt.setEnabled(true);
-                    btnGotIt.setAlpha(1.0f);
-                    btnGotIt.setOnClickListener(v -> {
-                        navigateToHome();
-                    });
-                }
-                
-                if (countdownText != null) {
-                    countdownText.setText("You can now close this");
-                }
-            }
-        }.start();
-    }
-
-    /**
      * Read asset file content
      */
     private static String readAssetFile(Context context, String fileName) throws Exception {
@@ -257,21 +221,6 @@ public class WhatsNewActivity extends AppCompatActivity {
         br.close();
         is.close();
         return sb.toString();
-    }
-
-    @Override
-    protected void onDestroy() {
-        super.onDestroy();
-        Log.d(TAG, "onDestroy: WhatsNewActivity being destroyed");
-        
-        // Cancel countdown timer if still running
-        if (countdownTimer != null) {
-            countdownTimer.cancel();
-        }
-        
-        // Note: Onboarding is now marked complete in navigateToHome() before navigation
-        // to ensure persistence before activity destruction
-        Log.d(TAG, "onDestroy: WhatsNewActivity destroyed");
     }
 
     /**
