@@ -657,9 +657,8 @@ public class FragmentedMp4MuxerWrapper {
                 RemoteStreamManager.getInstance().onInitializationSegment(data);
                 android.content.Context appContext = com.fadcam.FadCamApplication.getAppContext();
                 if (appContext != null) {
-                    android.content.SharedPreferences livePrefs = appContext.getSharedPreferences("quick_live_stream", android.content.Context.MODE_PRIVATE);
-                    if (livePrefs.getBoolean("enabled", false)) {
-                        String destination = livePrefs.getString("destination", "");
+                    if (com.fadcam.quick.LiveStreamPreferences.enabled(appContext)) {
+                        String destination = com.fadcam.quick.LiveStreamPreferences.destination(appContext);
                         if (com.fadcam.streaming.RtmpPublisher.isValidDestination(destination)) {
                             com.fadcam.streaming.RtmpPublisher.getInstance().begin(appContext, destination);
                             com.fadcam.streaming.RtmpPublisher.getInstance().offer(data);

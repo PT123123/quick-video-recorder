@@ -104,6 +104,12 @@ public class HomeFragmentHelper {
                 Log.d(TAG, "FadMic mode selected");
                 recreateHomeFragment();
                 break;
+
+            case Constants.MODE_FADLIVE:
+                // FadLive mode - RTMP relay settings for the next recording
+                Log.d(TAG, "FadLive mode selected");
+                recreateHomeFragment();
+                break;
         }
     }
 

@@ -58,6 +58,8 @@ public class ViewPagerAdapter extends FragmentStateAdapter {
             return FadRecHomeFragment.newInstance();
         } else if (Constants.MODE_FADMIC.equals(currentMode)) {
             return new FadMicHomeFragment();
+        } else if (Constants.MODE_FADLIVE.equals(currentMode)) {
+            return new FadLiveHomeFragment();
         } else {
             // FadCam mode (default) - create camera recording fragment
             return new HomeFragment();

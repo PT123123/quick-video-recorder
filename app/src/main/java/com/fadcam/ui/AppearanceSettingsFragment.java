@@ -414,18 +414,14 @@ public class AppearanceSettingsFragment extends Fragment {
         View row = root.findViewById(R.id.row_app_icon);
         TextView value = root.findViewById(R.id.value_app_icon);
         if (row == null || value == null) return;
-        String currentIcon =
-            sharedPreferencesManager.sharedPreferences.getString(
-                Constants.PREF_APP_ICON,
-                Constants.APP_ICON_DEFAULT
-            );
+        String currentIcon = sharedPreferencesManager.getCurrentAppIcon();
         setAppIconButtonText(value, currentIcon);
         row.setOnClickListener(v -> showAppIconSelectionDialog(value));
     }
 
     private void setAppIconButtonText(TextView button, String key) {
         if (key.equals(Constants.APP_ICON_DEFAULT)) button.setText(
-            getString(R.string.app_icon_default)
+            getString(R.string.app_icon_alternative)
         );
         else if (key.equals(Constants.APP_ICON_MINIMAL)) button.setText(
             getString(R.string.app_icon_minimal)
@@ -450,9 +446,6 @@ public class AppearanceSettingsFragment extends Fragment {
         );
         else if (key.equals(Constants.APP_ICON_BAT)) button.setText(
             getString(R.string.app_icon_bat)
-        );
-        else if (key.equals(Constants.APP_ICON_REDBINARY)) button.setText(
-            getString(R.string.app_icon_redbinary)
         );
         else if (key.equals(Constants.APP_ICON_NOTES)) button.setText(
             getString(R.string.app_icon_notes)
@@ -502,13 +495,6 @@ public class AppearanceSettingsFragment extends Fragment {
         java.util.ArrayList<com.fadcam.ui.picker.OptionItem> items =
             new java.util.ArrayList<>();
         // Provide iconResId mapping to mipmap resources (assumes names exist)
-        items.add(
-            new com.fadcam.ui.picker.OptionItem(
-                Constants.APP_ICON_DEFAULT,
-                getString(R.string.app_icon_default),
-                R.mipmap.ic_launcher
-            )
-        );
         items.add(
             new com.fadcam.ui.picker.OptionItem(
                 Constants.APP_ICON_MINIMAL,
@@ -567,13 +553,6 @@ public class AppearanceSettingsFragment extends Fragment {
         );
         items.add(
             new com.fadcam.ui.picker.OptionItem(
-                Constants.APP_ICON_REDBINARY,
-                getString(R.string.app_icon_redbinary),
-                R.mipmap.ic_launcher_redbinary
-            )
-        );
-        items.add(
-            new com.fadcam.ui.picker.OptionItem(
                 Constants.APP_ICON_NOTES,
                 getString(R.string.app_icon_notes),
                 R.mipmap.ic_launcher_notes
@@ -628,10 +607,7 @@ public class AppearanceSettingsFragment extends Fragment {
                 R.mipmap.ic_launcher_black
             )
         );
-        String current = sharedPreferencesManager.sharedPreferences.getString(
-            Constants.PREF_APP_ICON,
-            Constants.APP_ICON_DEFAULT
-        );
+        String current = sharedPreferencesManager.getCurrentAppIcon();
         com.fadcam.ui.picker.PickerBottomSheetFragment sheet =
             com.fadcam.ui.picker.PickerBottomSheetFragment.newInstanceGrid(
                 getString(R.string.setting_app_icon_title),
@@ -676,10 +652,6 @@ public class AppearanceSettingsFragment extends Fragment {
         ComponentName batIcon = new ComponentName(
             requireContext(),
             "com.fadcam.MainActivity.BatIcon"
-        );
-        ComponentName redbinaryIcon = new ComponentName(
-            requireContext(),
-            "com.fadcam.MainActivity.RedBinaryIcon"
         );
         ComponentName notesIcon = new ComponentName(
             requireContext(),
@@ -727,7 +699,6 @@ public class AppearanceSettingsFragment extends Fragment {
             fadseclabIcon,
             noorIcon,
             batIcon,
-            redbinaryIcon,
             notesIcon,
             calculatorIcon,
             clockIcon,
@@ -759,8 +730,6 @@ public class AppearanceSettingsFragment extends Fragment {
             fadseclabIcon;
         else if (Constants.APP_ICON_NOOR.equals(iconKey)) enable = noorIcon;
         else if (Constants.APP_ICON_BAT.equals(iconKey)) enable = batIcon;
-        else if (Constants.APP_ICON_REDBINARY.equals(iconKey)) enable =
-            redbinaryIcon;
         else if (Constants.APP_ICON_NOTES.equals(iconKey)) enable = notesIcon;
         else if (Constants.APP_ICON_CALCULATOR.equals(iconKey)) enable =
             calculatorIcon;

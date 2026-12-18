@@ -62,11 +62,9 @@ public class ShortcutIconGridBottomSheet extends BottomSheetDialogFragment {
 
         // We reuse AppIconAdapter but ignore names and radio checks, just handle click
     String[] iconNames = {
-                getString(R.string.app_icon_default),
                 getString(R.string.app_icon_minimal),
                 getString(R.string.app_icon_alternative),
                 getString(R.string.app_icon_noor),
-                getString(R.string.app_icon_redbinary),
                 getString(R.string.app_icon_fadseclab),
                 getString(R.string.app_icon_bat),
                 getString(R.string.app_icon_football),
@@ -83,11 +81,9 @@ public class ShortcutIconGridBottomSheet extends BottomSheetDialogFragment {
         };
 
     int[] iconResources = {
-                R.mipmap.ic_launcher,
                 R.mipmap.ic_launcher_minimal,
                 R.mipmap.ic_launcher_2,
                 R.mipmap.ic_launcher_noor,
-                R.mipmap.ic_launcher_redbinary,
                 R.mipmap.ic_launcher_fadseclab,
                 R.mipmap.ic_launcher_bat,
                 R.mipmap.ic_launcher_football,
@@ -105,11 +101,9 @@ public class ShortcutIconGridBottomSheet extends BottomSheetDialogFragment {
 
         // fake key arrays to satisfy the adapter; we'll not use selection state
     String[] iconKeys = {
-                Constants.APP_ICON_DEFAULT,
                 Constants.APP_ICON_MINIMAL,
                 Constants.APP_ICON_ALTERNATIVE,
                 Constants.APP_ICON_NOOR,
-                Constants.APP_ICON_REDBINARY,
                 Constants.APP_ICON_FADSECLAB,
                 Constants.APP_ICON_BAT,
                 Constants.APP_ICON_FOOTBALL,

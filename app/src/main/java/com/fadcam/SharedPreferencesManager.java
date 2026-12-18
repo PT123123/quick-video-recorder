@@ -1485,10 +1485,17 @@ public class SharedPreferencesManager {
      * @return Current app icon key (e.g., "default", "pakistan", "minimal", etc.)
      */
     public String getCurrentAppIcon() {
-        return sharedPreferences.getString(
+        String iconKey = sharedPreferences.getString(
             Constants.PREF_APP_ICON,
             Constants.APP_ICON_DEFAULT
         );
+        if (Constants.APP_ICON_REDBINARY.equals(iconKey)) {
+            sharedPreferences.edit()
+                .putString(Constants.PREF_APP_ICON, Constants.APP_ICON_DEFAULT)
+                .apply();
+            return Constants.APP_ICON_DEFAULT;
+        }
+        return iconKey;
     }
 
 
@@ -1533,9 +1540,6 @@ public class SharedPreferencesManager {
         if (
             Constants.APP_ICON_BAT.equals(iconKey)
         ) return com.fadcam.R.mipmap.ic_launcher_bat;
-        if (
-            Constants.APP_ICON_REDBINARY.equals(iconKey)
-        ) return com.fadcam.R.mipmap.ic_launcher_redbinary;
         if (
             Constants.APP_ICON_NOTES.equals(iconKey)
         ) return com.fadcam.R.mipmap.ic_launcher_notes;
@@ -1595,9 +1599,6 @@ public class SharedPreferencesManager {
             if (Constants.APP_ICON_BAT.equals(key)) return context.getString(
                 R.string.app_icon_bat
             );
-            if (
-                Constants.APP_ICON_REDBINARY.equals(key)
-            ) return context.getString(R.string.app_icon_redbinary);
             if (Constants.APP_ICON_NOTES.equals(key)) return context.getString(
                 R.string.app_icon_notes
             );

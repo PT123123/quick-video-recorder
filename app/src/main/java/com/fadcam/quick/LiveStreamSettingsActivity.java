@@ -1,6 +1,5 @@
 package com.fadcam.quick;
 
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -23,7 +22,6 @@ public final class LiveStreamSettingsActivity extends AppCompatActivity {
         QuickTheme.apply(this);
         super.onCreate(state);
         setContentView(R.layout.activity_live_stream);
-        SharedPreferences prefs = getSharedPreferences("quick_live_stream", MODE_PRIVATE);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.screenRoot), (view, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
@@ -32,8 +30,8 @@ public final class LiveStreamSettingsActivity extends AppCompatActivity {
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
         TextInputEditText destination = findViewById(R.id.etDestination);
         SwitchMaterial enabled = findViewById(R.id.swEnabled);
-        destination.setText(prefs.getString("destination", ""));
-        enabled.setChecked(prefs.getBoolean("enabled", false));
+        destination.setText(LiveStreamPreferences.destination(this));
+        enabled.setChecked(LiveStreamPreferences.enabled(this));
         TextView relayState = findViewById(R.id.tvRelayState);
         relayState.setText(getString(RtmpPublisher.getInstance().isRunning()
                 ? R.string.quick_stream_active : R.string.quick_stream_idle));
@@ -44,7 +42,7 @@ public final class LiveStreamSettingsActivity extends AppCompatActivity {
                 Toast.makeText(this, R.string.quick_stream_bad_url, Toast.LENGTH_LONG).show();
                 return;
             }
-            prefs.edit().putString("destination", url).putBoolean("enabled", enabled.isChecked()).apply();
+            LiveStreamPreferences.save(this, url, enabled.isChecked());
             Toast.makeText(this, R.string.quick_stream_saved, Toast.LENGTH_LONG).show();
             finish();
         });

@@ -16,7 +16,7 @@ import com.fadcam.R;
 import com.fadcam.SharedPreferencesManager;
 
 /**
- * Component for handling the mode switcher (FadCam, FadRec, FadMic) functionality
+ * Component for handling the mode switcher (FadCam, FadRec, FadMic, FadLive) functionality
  * Follows modular design principles with clean separation of concerns
  * Features smooth animated transitions between modes
  */
@@ -33,6 +33,7 @@ public class ModeSwitcherComponent {
     private FrameLayout segmentFadCam;
     private FrameLayout segmentFadRec;
     private FrameLayout segmentFadMic;
+    private FrameLayout segmentFadLive;
 
     // Guard during initialization
     private boolean isInitializing = false;
@@ -64,8 +65,10 @@ public class ModeSwitcherComponent {
             segmentFadCam = rootView.findViewById(R.id.segment_fadcam);
             segmentFadRec = rootView.findViewById(R.id.segment_fadrec);
             segmentFadMic = rootView.findViewById(R.id.segment_fadmic);
+            segmentFadLive = rootView.findViewById(R.id.segment_fadlive);
 
-            if (segmentFadCam == null || segmentFadRec == null || segmentFadMic == null) {
+            if (segmentFadCam == null || segmentFadRec == null || segmentFadMic == null
+                    || segmentFadLive == null) {
                 Log.e(TAG, "Segment views missing");
                 return;
             }
@@ -91,12 +94,14 @@ public class ModeSwitcherComponent {
             segmentFadCam.setBackground(null);
             segmentFadRec.setBackground(null);
             segmentFadMic.setBackground(null);
+            segmentFadLive.setBackground(null);
 
             // Set text colors immediately (before view is shown) to prevent flicker
             // This must happen synchronously, not in post()
             android.widget.TextView tvFadCam = (android.widget.TextView) segmentFadCam.getChildAt(0);
             android.widget.TextView tvFadRec = (android.widget.TextView) segmentFadRec.getChildAt(0);
             android.widget.TextView tvFadMic = (android.widget.TextView) segmentFadMic.getChildAt(0);
+            android.widget.TextView tvFadLive = (android.widget.TextView) segmentFadLive.getChildAt(0);
             
             int whiteColor = ContextCompat.getColor(context, android.R.color.white);
             int grayColor = ContextCompat.getColor(context, R.color.amoled_text_secondary);
@@ -112,6 +117,10 @@ public class ModeSwitcherComponent {
             if (tvFadMic != null) {
                 tvFadMic.setTextColor(Constants.MODE_FADMIC.equals(currentMode) ? whiteColor : grayColor);
                 tvFadMic.setTypeface(null, Constants.MODE_FADMIC.equals(currentMode) ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
+            }
+            if (tvFadLive != null) {
+                tvFadLive.setTextColor(Constants.MODE_FADLIVE.equals(currentMode) ? whiteColor : grayColor);
+                tvFadLive.setTypeface(null, Constants.MODE_FADLIVE.equals(currentMode) ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
             }
 
             // Set backgrounds after text is set
@@ -139,6 +148,7 @@ public class ModeSwitcherComponent {
         applyBackground(segmentFadCam, Constants.MODE_FADCAM.equals(mode));
         applyBackground(segmentFadRec, Constants.MODE_FADREC.equals(mode));
         applyBackground(segmentFadMic, Constants.MODE_FADMIC.equals(mode));
+        applyBackground(segmentFadLive, Constants.MODE_FADLIVE.equals(mode));
         
         // During initialization, ONLY set backgrounds, don't touch text at all
         // Text will be set by the layout inflation and doesn't need animation
@@ -146,37 +156,12 @@ public class ModeSwitcherComponent {
             Log.d(TAG, "setExclusiveSelected - isInitializing=true, only backgrounds applied, skipping text");
         } else {
             // User click: instantly deactivate previous button, animate new one
-            Log.d(TAG, "setExclusiveSelected - user click, current=" + currentMode + ", new=" + mode);
-            
-            // Deactivate the previously active button instantly
-            if (Constants.MODE_FADCAM.equals(currentMode) && !Constants.MODE_FADCAM.equals(mode)) {
-                styleText(segmentFadCam, false, false);
-                Log.d(TAG, "Deactivating FadCam (was active)");
-            } else if (Constants.MODE_FADREC.equals(currentMode) && !Constants.MODE_FADREC.equals(mode)) {
-                styleText(segmentFadRec, false, false);
-                Log.d(TAG, "Deactivating FadRec (was active)");
-            } else if (Constants.MODE_FADMIC.equals(currentMode) && !Constants.MODE_FADMIC.equals(mode)) {
-                styleText(segmentFadMic, false, false);
-                Log.d(TAG, "Deactivating FadMic (was active)");
-            }
-            
-            // Animate the newly clicked button
-            if (Constants.MODE_FADCAM.equals(mode)) {
-                styleText(segmentFadCam, true, true);
-                Log.d(TAG, "Activating FadCam (animating)");
-            } else if (Constants.MODE_FADREC.equals(mode)) {
-                styleText(segmentFadRec, true, true);
-                Log.d(TAG, "Activating FadRec (animating)");
-            } else if (Constants.MODE_FADMIC.equals(mode)) {
-                styleText(segmentFadMic, true, true);
-                Log.d(TAG, "Activating FadMic (animating)");
-            }
+            styleText(getSegmentForMode(currentMode), false, false);
+            styleText(getSegmentForMode(mode), true, true);
+            Log.d(TAG, "setExclusiveSelected - user click, was=" + currentMode + ", now=" + mode);
         }
-        
-        Log.d(TAG, String.format("setExclusiveSelected(%s): FadCam=%b FadRec=%b FadMic=%b", 
-            mode, Constants.MODE_FADCAM.equals(mode), 
-            Constants.MODE_FADREC.equals(mode), 
-            Constants.MODE_FADMIC.equals(mode)));
+
+        Log.d(TAG, "setExclusiveSelected(" + mode + ")");
     }
     
     /**
@@ -258,6 +243,10 @@ public class ModeSwitcherComponent {
         if (segmentFadMic != null) {
             segmentFadMic.setOnClickListener(v -> handleModeClick(Constants.MODE_FADMIC));
         }
+
+        if (segmentFadLive != null) {
+            segmentFadLive.setOnClickListener(v -> handleModeClick(Constants.MODE_FADLIVE));
+        }
     }
     
     /**
@@ -276,38 +265,22 @@ public class ModeSwitcherComponent {
         sharedPreferencesManager.setCurrentRecordingMode(currentMode);
         Log.d(TAG, "Mode switched -> " + currentMode);
         
-        switch (mode) {
-            case Constants.MODE_FADCAM:
-                // FadCam mode selected
-                if (listener != null) {
-                    listener.onModeSelected(mode);
+        if (Constants.MODE_FADREC.equals(mode)) {
+            // Mark FadRec feature as seen to hide the NEW badge
+            try {
+                com.fadcam.ui.utils.NewFeatureManager.markFeatureAsSeen(context, "fadrec");
+                // Hide the badge immediately
+                View badgeFadRec = segmentFadRec.getRootView().findViewById(R.id.badge_fadrec);
+                if (badgeFadRec != null) {
+                    badgeFadRec.setVisibility(View.GONE);
                 }
-                break;
-                
-            case Constants.MODE_FADREC:
-                // FadRec (Screen Recording) mode selected
-                // Mark FadRec feature as seen to hide the NEW badge
-                try {
-                    com.fadcam.ui.utils.NewFeatureManager.markFeatureAsSeen(context, "fadrec");
-                    // Hide the badge immediately
-                    View badgeFadRec = segmentFadRec.getRootView().findViewById(R.id.badge_fadrec);
-                    if (badgeFadRec != null) {
-                        badgeFadRec.setVisibility(View.GONE);
-                    }
-                } catch (Exception e) {
-                    Log.e(TAG, "Error marking FadRec badge as seen", e);
-                }
-                if (listener != null) {
-                    listener.onModeSelected(mode);
-                }
-                break;
-                
-            case Constants.MODE_FADMIC:
-                // FadMic (Microphone Recording) mode selected
-                if (listener != null) {
-                    listener.onModeSelected(mode);
-                }
-                break;
+            } catch (Exception e) {
+                Log.e(TAG, "Error marking FadRec badge as seen", e);
+            }
+        }
+
+        if (listener != null) {
+            listener.onModeSelected(mode);
         }
     }
     
@@ -360,6 +333,7 @@ public class ModeSwitcherComponent {
             case Constants.MODE_FADCAM: return segmentFadCam;
             case Constants.MODE_FADREC: return segmentFadRec;
             case Constants.MODE_FADMIC: return segmentFadMic;
+            case Constants.MODE_FADLIVE: return segmentFadLive;
             default: return null;
         }
     }
@@ -393,6 +367,7 @@ public class ModeSwitcherComponent {
      * @return true if initialized, false otherwise
      */
     public boolean isInitialized() {
-        return segmentFadCam != null && segmentFadRec != null && segmentFadMic != null;
+        return segmentFadCam != null && segmentFadRec != null && segmentFadMic != null
+                && segmentFadLive != null;
     }
 }

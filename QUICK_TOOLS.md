@@ -8,6 +8,7 @@ not a release by the author of Quick Video Recorder (Kimcy929).
 
 设置 → **快速录像工具 / Quick recording tools**。
 录像列表中每段视频的操作菜单也有“裁剪视频”；编辑页同样可进入裁剪。
+直播推流不用钻设置：主界面顶部模式切换的第四段 **FadLive** 直接把它摆在 FadCam / FadRec / FadMic 旁边。
 
 ### 预约与每天重复
 
@@ -68,6 +69,13 @@ Android 10 以上照片保存到图库 `Pictures/QuickVideoRecorder`；Android 9
 - 前台服务带持续通知，可离开页面、可锁屏，通知里有暂停、保存并停止、丢弃三个动作。
 - 列表里可直接播放、重命名、删除；删除会二次确认，重命名不会。
 - 录制中途进程被杀，临时文件在下一次录音开始时清理；那种文件缺索引，本来也无法播放。
+
+### 直播推流（FadLive）
+
+主界面顶部模式切换加了第四段 FadLive，与 FadCam / FadRec / FadMic 并列；点它，首页直接显示推流面板，不用先钻设置。
+面板和“快速录像工具 → 高级直播推流”读写同一份设置（偏好文件 `quick_live_stream` 的 `destination`、`enabled`），
+改一处另一处同步；录像管线也走同一个读取口。中继状态（推流运行中 / 推流空闲）写在页面最底下一行。
+模式切换器原先按模式逐条写激活/停用分支，现在改成按段查表，再加模式不会漏掉切换回调。
 
 ### 首启引导
 
@@ -150,5 +158,10 @@ FadMic 页面的改版只是按 App 现有页面的写法对齐（顶栏内边�
 Media3 精确导出的设备兼容性仍需在实际手机验收，不能据编译通过宣称这些已经全部真机通过。
 
 ## Advanced live publishing
-Open Quick recording tools → Advanced live stream to save an RTMP/RTMPS ingest URL and opt in for the next camera recording. It relays the existing fragmented MP4 H.264/AAC packets through FFmpegKit into FLV without video re-encoding. The setting is off by default; use RTMPS where supported and keep the stream key private. Verify with your own ingest server before relying on it.
+Two entries: the fourth segment **FadLive** of the mode switcher on the home screen (next to FadCam / FadRec / FadMic,
+which shows the relay panel inline) and Quick recording tools → Advanced live stream. Both read and write the same
+stored settings, so a change in one place shows up in the other. Save an RTMP/RTMPS ingest URL and opt in for the next
+camera recording. It relays the existing fragmented MP4 H.264/AAC packets through FFmpegKit into FLV without video
+re-encoding. The setting is off by default; use RTMPS where supported and keep the stream key private. Verify with your
+own ingest server before relying on it.
 

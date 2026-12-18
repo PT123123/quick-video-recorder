@@ -68,7 +68,7 @@ android {
             applicationIdSuffix = ".beta"
             isDebuggable = true
             versionNameSuffix = "-quick1"
-            resValue("string", "app_name", "Quick Video Recorder")
+            resValue("string", "app_name", "Camera")
         }
         
         release {

@@ -67,7 +67,7 @@ public class AppIconGridBottomSheet extends BottomSheetDialogFragment {
         gridRecyclerView.setLayoutAnimation(animation);
 
         // Get current app icon
-        String currentIcon = sharedPreferencesManager.sharedPreferences.getString(Constants.PREF_APP_ICON, Constants.APP_ICON_DEFAULT);
+        String currentIcon = sharedPreferencesManager.getCurrentAppIcon();
 
         // Customize the title
         TextView titleTextView = view.findViewById(R.id.bottom_sheet_title);
@@ -75,11 +75,9 @@ public class AppIconGridBottomSheet extends BottomSheetDialogFragment {
 
         // Setup icon grid data - rearranged according to user preference
         String[] iconNames = {
-            getString(R.string.app_icon_default),          // Legacy first
             getString(R.string.app_icon_minimal),          // Minimal (new)
             getString(R.string.app_icon_alternative),      // $ sign icon
             getString(R.string.app_icon_noor),             // Noor
-            getString(R.string.app_icon_redbinary),        // 0xFF0000
             getString(R.string.app_icon_fadseclab),        // FadSecLab
             getString(R.string.app_icon_bat),              // Bat icon
             getString(R.string.app_icon_football),         // Football icon
@@ -97,11 +95,9 @@ public class AppIconGridBottomSheet extends BottomSheetDialogFragment {
 
         // Icon resources - rearranged to match the names array
         int[] iconResources = {
-            R.mipmap.ic_launcher,                // Legacy
             R.mipmap.ic_launcher_minimal,        // Minimal (new)
             R.mipmap.ic_launcher_2,              // Alternative ($ sign)
             R.mipmap.ic_launcher_noor,           // Noor
-            R.mipmap.ic_launcher_redbinary,      // 0xFF0000
             R.mipmap.ic_launcher_fadseclab,      // FadSecLab
             R.mipmap.ic_launcher_bat,            // Bat
             R.mipmap.ic_launcher_football,       // Football
@@ -119,11 +115,9 @@ public class AppIconGridBottomSheet extends BottomSheetDialogFragment {
 
         // Icon keys - rearranged to match the order above
         String[] iconKeys = {
-            Constants.APP_ICON_DEFAULT,          // Legacy
             Constants.APP_ICON_MINIMAL,          // Minimal (new)
             Constants.APP_ICON_ALTERNATIVE,      // Alternative ($ sign)
             Constants.APP_ICON_NOOR,             // Noor
-            Constants.APP_ICON_REDBINARY,        // 0xFF0000
             Constants.APP_ICON_FADSECLAB,        // FadSecLab
             Constants.APP_ICON_BAT,              // Bat
             Constants.APP_ICON_FOOTBALL,         // Football
@@ -193,4 +187,4 @@ public class AppIconGridBottomSheet extends BottomSheetDialogFragment {
         });
         return dialog;
     }
-} 
+}
